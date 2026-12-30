@@ -2,13 +2,17 @@
 
 VST3-инструмент для Ableton Live (Windows, 64 бита). Вы рисуете тему, плагин сочиняет по ней фугу на 2–5 голосов, играет её встроенным синтезатором и отдаёт в MIDI. Работает без интернета.
 
+**English:** FugueForge is a VST3 instrument for Ableton Live (Windows, 64-bit). Draw a subject and it composes a 2–5 voice fugue, plays it with a built-in synthesizer and exports it as MIDI. The interface is in English and Russian (RU / ENG, top right); this manual is in Russian. To build, run `.\build.ps1` with Visual Studio 2022 Build Tools (C++) installed. Licence: AGPLv3.
+
 ![Главное окно](docs/img/main.png)
 
 ![English interface](docs/img/main-en.png)
 
 ## Установка
 
-**Без прав администратора.** Готовый плагин лежит в `dist\VST3\FugueForge.vst3`.
+Сначала [соберите плагин](#сборка-из-исходников): в репозитории только исходный код. Готовый плагин появится в `dist\VST3\FugueForge.vst3`.
+
+**Без прав администратора**
 1. Live → Options → Preferences (Settings) → Plug-Ins.
 2. Включите «Use VST3 Plug-In Custom Folder» и укажите папку `dist\VST3`.
 3. Нажмите «Rescan».
@@ -133,4 +137,13 @@ VST3-инструмент для Ableton Live (Windows, 64 бита). Вы ри�
 - Стретто — из двух голосов и всегда с исходной темой, без R и I.
 - Крабий канон — только двухголосный.
 - Параллелизмы проверяются на одновременных вступлениях нот; квинты на соседних сильных долях через промежуточные ноты не ищутся.
-- JUCE распространяется по AGPLv3 или коммерческой лицензии: для себя пользоваться можно свободно, перед публикацией плагина выберите лицензию.
+
+## Лицензия
+
+FugueForge распространяется по [GNU AGPL версии 3](LICENSE), без каких-либо гарантий. Плагин можно использовать, менять и распространять, в том числе за деньги, но вместе с ним нужно открывать исходный код под той же лицензией. На музыку, которую вы сочинили с его помощью, лицензия не распространяется.
+
+При сборке скачиваются сторонние компоненты, в репозитории их нет:
+- [JUCE 8](https://github.com/juce-framework/JUCE) — AGPLv3; входящий в него VST3 SDK компании Steinberg — MIT;
+- [Catch2](https://github.com/catchorg/Catch2) — Boost Software License 1.0, только для тестов.
+
+VST — товарный знак Steinberg Media Technologies GmbH, Ableton и Live — товарные знаки Ableton AG. Проект с этими компаниями не связан.
