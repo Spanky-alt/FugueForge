@@ -100,6 +100,11 @@ static void click(FugueEditor& e, const char* text) {
     for (auto* c : e.getChildren()) if (auto* b = dynamic_cast<TextButton*>(c)) if (b->getButtonText() == ru(text)) { b->triggerClick(); pump(60); return; }
     ++failures; std::printf("no button %s\n", text);
 }
+// The same without the message loop: nothing else, such as a timer, can come between the last sound and the button.
+static void clickAtOnce(FugueEditor& e, const char* text) {
+    for (auto* c : e.getChildren()) if (auto* b = dynamic_cast<TextButton*>(c)) if (b->getButtonText() == ru(text)) { b->onClick(); return; }
+    ++failures; std::printf("no button %s\n", text);
+}
 // The Stop button as the user presses it, with Live stopped and running.
 static void stopping() {
     FugueProcessor p; Head h;
@@ -193,7 +198,7 @@ static void recording() {
     h.ppq = 14; play(11, 16, 0, true); play(0.2, 0, 0, false); pump(150); check(__LINE__);
     EXPECT(!fugueSounded);
     // Looped session clip, finished with the button in the middle of the third pass; Live keeps running.
-    h.ppq = 0; click(*e, "● Запись"); play(18, 0, 8, true); click(*e, "● Запись"); pump(30); check(__LINE__);
+    h.ppq = 0; click(*e, "● Запись"); play(18, 0, 8, true); EXPECT(p.isRecording()); clickAtOnce(*e, "● Запись"); pump(30); check(__LINE__);
     play(2, 1000, 0, true); EXPECT(!fugueSounded);              // stays silent until asked to play
     play(0.2, 1000, 0, false);
     // Arrangement cycle exactly over the clip: the take ends at the seam.
