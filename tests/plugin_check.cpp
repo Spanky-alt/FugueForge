@@ -1,4 +1,4 @@
-// Checks of the processor and the editor without a host. Usage: fugue_plugin_check audio|stop|state|undo|editor|shots <folder>
+// Checks of the processor and the editor without a host. Usage: fugue_plugin_check audio|stop|state|undo|editor|language|shots <folder> [en]
 #include "Editor.h"
 #include "isolated_clipboard.h"
 #include "Melody.h"
@@ -474,15 +474,68 @@ static void editor() {
         }
     }
 }
+static void noRussian(Component& c, const char* where) {
+    auto check = [&](const String& t) { if (t.containsAnyOf(ru("абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"))) { ++failures; std::printf("%s, not translated: %s\n", where, t.toRawUTF8()); } };
+    if (auto* b = dynamic_cast<Button*>(&c)) check(b->getButtonText());
+    if (auto* l = dynamic_cast<Label*>(&c)) check(l->getText());
+    if (auto* s = dynamic_cast<Slider*>(&c)) check(s->getTextFromValue(s->getValue()));
+    if (auto* b = dynamic_cast<ComboBox*>(&c)) { check(b->getText()); for (int i = 0; i < b->getNumItems(); ++i) check(b->getItemText(i)); }
+    check(c.getTitle());
+    check(tr(c.getProperties()["help"].toString()));
+    for (auto* x : c.getChildren()) noRussian(*x, where);
+}
+static void languages() {
+    FugueProcessor p, q;
+    std::unique_ptr<FugueEditor> e(dynamic_cast<FugueEditor*>(p.createEditor())), other(dynamic_cast<FugueEditor*>(q.createEditor()));
+    p.edit([](fugue::Project& x) { x = fugue::demoThemes()[1].project; x.settings.voices = 4; x.settings.stretto = x.settings.pedal = true; x.settings.voiceTransforms[0] = {{{fugue::OpKind::I}}, fugue::PitchMode::Diatonic}; });
+    waitForFugue(p); pump(60);
+    auto texts = [](Component& c) {
+        StringArray out;
+        std::function<void(Component&)> walk = [&](Component& x) {
+            if (auto* b = dynamic_cast<Button*>(&x)) out.add(b->getButtonText());
+            if (auto* b = dynamic_cast<ComboBox*>(&x)) for (int i = 0; i < b->getNumItems(); ++i) out.add(b->getItemText(i));
+            if (auto* s = dynamic_cast<Slider*>(&x)) out.add(s->getTextFromValue(s->getValue()));
+            for (auto* y : x.getChildren()) walk(*y);
+        };
+        walk(c);
+        return out;
+    };
+    const auto russian = texts(*e);
+    const auto document = p.saveText();
+    auto pick = [&](const char* name) {
+        std::function<bool(Component&)> press = [&](Component& c) {
+            if (auto* b = dynamic_cast<TextButton*>(&c); b && b->getButtonText() == name) { b->onClick(); return true; }
+            for (auto* x : c.getChildren()) if (press(*x)) return true;
+            return false;
+        };
+        EXPECT(press(*e));
+        pump(120);
+    };
+    EXPECT(russian.contains(ru("Сгенерировать")));
+    pick("ENG");
+    EXPECT(fugue::lang() == fugue::Lang::En); EXPECT(languageFile().loadFileAsString() == "en");
+    EXPECT(texts(*e).contains("Generate")); EXPECT(texts(*other).contains("Generate"));      // the other instance follows
+    noRussian(*e, "editor");
+    EXPECT(p.saveText() == document); EXPECT(!p.isGenerating());                              // the music and the file stay as they were
+    for (auto& m : p.current().result->modules) if (!m.notes.empty()) {
+        auto c = e->view.noteRect(m.voice, m.notes[0]).getCentre();
+        e->view.mouseDown(mouse(e->view, c, c, ModifierKeys::leftButtonModifier, false));
+        EXPECT(!e->view.pickText().containsAnyOf(ru("аеоит")));
+    }
+    { FugueProcessor fresh; EXPECT(fresh.params.getParameter("gain")->getName(50) == "Volume"); EXPECT(fresh.params.getParameter("vol2")->getName(50) == "Voice 2: Volume"); }
+    pick("RU");
+    EXPECT(languageFile().loadFileAsString() == "ru"); EXPECT(texts(*e) == russian);
+}
 static void save(Component& c, const File& f, float scale) {
     auto img = c.createComponentSnapshot(c.getLocalBounds(), true, scale);
     f.deleteFile();
     FileOutputStream s(f);
     PNGImageFormat().writeImageToStream(img, s);
 }
-static void shots(const File& dir) {
+static void shots(const File& dir, bool english) {
     dir.createDirectory();
     FugueProcessor p;
+    if (english) fugue::setLang(fugue::Lang::En);
     p.edit([](fugue::Project& x) { x = fugue::demoThemes()[1].project; x.settings.voices = 4; x.settings.stretto = true; });
     waitForFugue(p);
     std::unique_ptr<FugueEditor> e(dynamic_cast<FugueEditor*>(p.createEditor()));
@@ -503,6 +556,9 @@ int main(int argc, char** argv) {
     if (argc > 1 && std::strcmp(argv[1], "clipboard") == 0 && !isolateClipboard()) { std::puts("clipboard: FAILED, no window station of its own"); return 1; }
     ScopedJuceInitialiser_GUI init;
     const String what = argc > 1 ? argv[1] : "";
+    const TemporaryFile choice(".txt");         // never the user's own setting
+    languageFile() = choice.getFile();
+    languageFile().replaceWithText("ru");
     if (what == "audio") audio();
     else if (what == "state") state();
     else if (what == "stop") stopping();
@@ -510,8 +566,9 @@ int main(int argc, char** argv) {
     else if (what == "clipboard") clipboard();
     else if (what == "undo") undo();
     else if (what == "editor") editor();
-    else if (what == "shots" && argc > 2) shots(File::getCurrentWorkingDirectory().getChildFile(String::fromUTF8(argv[2])));
-    else { std::puts("audio | stop | state | undo | editor | shots <folder>"); return 2; }
+    else if (what == "language") languages();
+    else if (what == "shots" && argc > 2) shots(File::getCurrentWorkingDirectory().getChildFile(String::fromUTF8(argv[2])), argc > 3 && String(argv[3]) == "en");
+    else { std::puts("audio | stop | state | undo | editor | language | shots <folder> [en]"); return 2; }
     std::printf("%s: %s\n", what.toRawUTF8(), failures ? "FAILED" : "ok");
     return failures ? 1 : 0;
 }

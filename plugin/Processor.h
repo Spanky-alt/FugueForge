@@ -1,6 +1,7 @@
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "Generator.h"
+#include "Language.h"
 #include <bitset>
 #include "Melody.h"
 #include "Midi.h"
@@ -8,6 +9,10 @@
 
 inline juce::String ru(const char* s) { return juce::String::fromUTF8(s); }
 inline juce::String ru(const std::string& s) { return juce::String::fromUTF8(s.c_str(), (int) s.size()); }
+// Text for the screen in the chosen language. Everything stored (status, notices, results) stays in Russian, see Lang.h.
+inline juce::String tr(const std::string& s) { return ru(fugue::localize(s)); }
+inline juce::String tr(const char* s) { return tr(std::string(s)); }
+inline juce::String tr(const juce::String& s) { return tr(s.toStdString()); }
 
 // One undoable state: the project and the fugue that belonged to it.
 struct Snapshot {
@@ -42,7 +47,7 @@ public:
     bool isGenerating() const { return generating; }
     void loadText(const juce::String& json, bool undoable);     // throws std::exception
     juce::String saveText() const;
-    juce::String status;                                        // last message for the status line
+    juce::String status;                                        // last message for the status line, in Russian
     bool statusIsError = false;
     void say(const juce::String& s, bool error = false);
     juce::MemoryBlock midiData() const;

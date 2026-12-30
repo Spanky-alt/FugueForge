@@ -64,3 +64,5 @@ private:
 
 // Help texts are shown in the info line at the bottom, the way Live's Info View does it.
 inline void help(juce::Component& c, const char* t) { c.getProperties().set("help", ru(t)); }
+// Puts a component and everything inside it into the chosen language. The original texts are kept in the properties.
+void retranslate(juce::Component&);

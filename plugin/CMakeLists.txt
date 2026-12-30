@@ -19,7 +19,7 @@ juce_add_plugin(FugueForge
   VST3_CATEGORIES Instrument Synth
   COPY_PLUGIN_AFTER_BUILD FALSE)
 
-set(FUGUE_PLUGIN_SOURCES Processor.cpp Synth.cpp Style.cpp ThemeRoll.cpp FugueView.cpp ControlStrip.cpp Editor.cpp ClipboardFile.cpp)
+set(FUGUE_PLUGIN_SOURCES Processor.cpp Synth.cpp Style.cpp ThemeRoll.cpp FugueView.cpp ControlStrip.cpp Editor.cpp ClipboardFile.cpp Language.cpp)
 target_sources(FugueForge PRIVATE ${FUGUE_PLUGIN_SOURCES})
 target_compile_definitions(FugueForge PUBLIC
   JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
@@ -35,7 +35,7 @@ if(FUGUE_BUILD_TESTS)
   target_include_directories(fugue_plugin_check PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
   target_compile_definitions(fugue_plugin_check PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
   target_link_libraries(fugue_plugin_check PRIVATE fugue_core juce::juce_audio_utils juce::juce_recommended_config_flags)
-  foreach(part audio stop record clipboard state undo editor)
+  foreach(part audio stop record clipboard state undo editor language)
     add_test(NAME plugin_${part} COMMAND fugue_plugin_check ${part})
   endforeach()
 endif()

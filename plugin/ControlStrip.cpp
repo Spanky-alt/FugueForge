@@ -3,9 +3,10 @@ using namespace juce;
 using namespace fugue;
 
 namespace {
+const std::pair<int, const char*> kIntervals[] = {{0, "унисон"}, {7, "+ квинта"}, {5, "+ кварта"}, {12, "+ октава"}, {-5, "− кварта"}, {-7, "− квинта"}, {-12, "− октава"}, {-24, "− 2 октавы"}};
 struct RangeEditor : Component {
     OwnedArray<NumBox> lo, hi;
-    TextButton reset{ru("По умолчанию")};
+    TextButton reset{tr("По умолчанию")};
     FugueProcessor& proc;
     explicit RangeEditor(FugueProcessor& p) : proc(p) {
         auto s = proc.current().project->settings;
@@ -45,8 +46,8 @@ struct RangeEditor : Component {
     }
     void paint(Graphics& g) override {
         g.setColour(style::text); g.setFont(style::font());
-        g.drawText(ru("от"), 76, 4, 66, 18, Justification::centred); g.drawText(ru("до"), 148, 4, 66, 18, Justification::centred);
-        for (int i = 0; i < lo.size(); ++i) g.drawText(ru("Голос ") + String(i + 1), 8, 26 + i * 24, 64, 20, Justification::centredLeft);
+        g.drawText(tr("от"), 76, 4, 66, 18, Justification::centred); g.drawText(tr("до"), 148, 4, 66, 18, Justification::centred);
+        for (int i = 0; i < lo.size(); ++i) g.drawText(tr(ru("Голос ") + String(i + 1)), 8, 26 + i * 24, 64, 20, Justification::centredLeft);
     }
 };
 }
@@ -62,7 +63,7 @@ ControlStrip::ControlStrip(FugueProcessor& p) : proc(p) {
     plan.setEditableText(true);
     for (auto* t : {"P S", "D P S T", "P SP S", "D S", "S P", "P DP SP S"}) plan.addItem(t, plan.getNumItems() + 1);
     strettoT.addItem(ru("авто"), 100); crabInterval.addItem(ru("авто"), 100);
-    for (auto& i : std::initializer_list<std::pair<int, const char*>>{{0, "унисон"}, {7, "+ квинта"}, {5, "+ кварта"}, {12, "+ октава"}, {-5, "− кварта"}, {-7, "− квинта"}, {-12, "− октава"}, {-24, "− 2 октавы"}}) {
+    for (auto& i : kIntervals) {
         strettoT.addItem(ru(i.second), i.first + 50); crabInterval.addItem(ru(i.second), i.first + 50);
     }
     for (auto* t : {"× 1", "× 2", "× 3/2", "÷ 2"}) timeScale.addItem(ru(t), timeScale.getNumItems() + 1);
@@ -131,8 +132,8 @@ ControlStrip::ControlStrip(FugueProcessor& p) : proc(p) {
     target.onChange = [this] { if (!updating) { updating = true; loadTransform(); updating = false; } };
     toTheme.onClick = [this] { if (onApplyToTheme && !uiTransform().isIdentity()) onApplyToTheme(uiTransform()); };
     clearAll.onClick = [this] { set([](Settings& s) { s.voiceTransforms.clear(); s.entryTransforms.clear(); }); };
-    for (auto* b : std::initializer_list<NumBox*>{&strettoOffset, &crabOffset}) b->textFromValueFunction = [](double v) { return String(v, v == std::floor(v) ? 0 : 2) + ru(" дол."); };
-    episodes.textFromValueFunction = [](double v) { return String((int) v) + ru(" такт."); };
+    for (auto* b : std::initializer_list<NumBox*>{&strettoOffset, &crabOffset}) b->textFromValueFunction = [](double v) { return tr(String(v, v == std::floor(v) ? 0 : 2) + ru(" дол.")); };
+    episodes.textFromValueFunction = [](double v) { return tr(String((int) v) + ru(" такт.")); };
     density.textFromValueFunction = [](double v) { return String((int) v) + " %"; };
     for (auto* b : std::initializer_list<NumBox*>{&strettoOffset, &crabOffset, &episodes, &density, &transposeBy}) b->updateText();
     const Settings initial;
@@ -148,7 +149,8 @@ ControlStrip::ControlStrip(FugueProcessor& p) : proc(p) {
 void ControlStrip::add(int section, int row, const char* label, Component& c, const char* t, int x, int w) {
     addAndMakeVisible(c);
     help(c, t);
-    c.setTitle(ru(*label ? label : t));
+    c.getProperties().set("title", ru(*label ? label : t));
+    c.setTitle(tr(*label ? label : t));
     rows.push_back({ru(label), &c, section, row, x, w});
 }
 void ControlStrip::set(const std::function<void(Settings&)>& fn, const String& group, bool affects) {
@@ -170,7 +172,7 @@ void ControlStrip::pushTransform() {
     if (updating) return;
     const auto t = uiTransform();
     const int id = target.getSelectedId();
-    formulaText.setText(ru(formula(t)), dontSendNotification);
+    formulaText.setText(tr(formula(t)), dontSendNotification);
     set([&](Settings& s) {
         auto& m = id >= 100 ? s.entryTransforms : s.voiceTransforms;
         const int k = id >= 100 ? id - 100 : id - 1;
@@ -184,17 +186,17 @@ void ControlStrip::loadTransform() {
     auto& m = id >= 100 ? s.entryTransforms : s.voiceTransforms;
     auto it = m.find(id >= 100 ? id - 100 : id - 1);
     const Transformation t = it == m.end() ? Transformation{} : it->second;
-    bool r = false, i = false; int tr = 0, sc = 0;
+    bool r = false, i = false; int steps = 0, sc = 0;
     for (auto& o : t.ops) {
         if (o.kind == OpKind::R) r = true;
         if (o.kind == OpKind::I) i = true;
-        if (o.kind == OpKind::T) tr = o.a;
+        if (o.kind == OpKind::T) steps = o.a;
         if (o.kind == OpKind::Scale) sc = o.a == 2 ? 1 : o.a == 3 ? 2 : 3;
     }
     opR.setToggleState(r, dontSendNotification); opI.setToggleState(i, dontSendNotification);
-    transposeBy.set(tr); timeScale.setSelectedItemIndex(sc, dontSendNotification);
+    transposeBy.set(steps); timeScale.setSelectedItemIndex(sc, dontSendNotification);
     if (!t.isIdentity()) octaveMode.set((int) t.mode);
-    formulaText.setText(ru(formula(t)), dontSendNotification);
+    formulaText.setText(tr(formula(t)), dontSendNotification);
 }
 void ControlStrip::refreshTargets() {
     auto snap = proc.current();
@@ -202,15 +204,23 @@ void ControlStrip::refreshTargets() {
     const int keep = jmax(1, target.getSelectedId());
     target.clear(dontSendNotification);
     auto mark = [](bool on) { return on ? ru("● ") : String(); };
-    for (int v = 0; v < s.voices; ++v) target.addItem(mark(s.voiceTransforms.count(v) > 0) + ru("Голос ") + String(v + 1) + ru(" — все проведения"), v + 1);
+    for (int v = 0; v < s.voices; ++v) target.addItem(mark(s.voiceTransforms.count(v) > 0) + tr(ru("Голос ") + String(v + 1) + ru(" — все проведения")), v + 1);
     target.addSeparator();
     if (snap.result && !snap.result->crab)
         for (auto& m : snap.result->modules) if (m.entry >= 0 && m.kind != ModuleKind::Stretto)
-            target.addItem(mark(s.entryTransforms.count(m.entry) > 0) + ru("Проведение ") + String(m.entry + 1) + ru(": голос ") + String(m.voice + 1) + ru(", такт ") + String(m.start / kBar + 1) + " (" + ru(m.formula) + ")", 100 + m.entry);
+            target.addItem(mark(s.entryTransforms.count(m.entry) > 0) + tr(ru("Проведение ") + String(m.entry + 1) + ru(": голос ") + String(m.voice + 1) + ru(", такт ") + String(m.start / kBar + 1) + " (" + ru(m.formula) + ")"), 100 + m.entry);
     target.setSelectedId(keep, dontSendNotification);
     if (target.getSelectedId() == 0) target.setSelectedId(1, dontSendNotification);
 }
 
+void ControlStrip::languageChanged() {
+    for (int i = 0; i < kNumModes; ++i) mode.changeItemText(i + 1, tr(modeNameRu((Mode) i)));
+    for (auto* c : {&strettoT, &crabInterval}) {
+        c->changeItemText(100, tr("авто"));
+        for (auto& i : kIntervals) c->changeItemText(i.first + 50, tr(i.second));
+    }
+    modelChanged();     // shows the renamed items and rebuilds the list of entries
+}
 void ControlStrip::modelChanged() {
     const ScopedValueSetter<bool> guard(updating, true);
     auto s = proc.current().project->settings;
@@ -237,12 +247,12 @@ void ControlStrip::showRules() {
     PopupMenu m;
     auto s = proc.current().project->settings;
     for (int i = 0; i < kNumRules; ++i)
-        m.addItem(PopupMenu::Item(ru(ruleNameRu((Rule) i))).setID(i + 1).setTicked(s.rules.on[i]));
+        m.addItem(PopupMenu::Item(tr(ruleNameRu((Rule) i))).setID(i + 1).setTicked(s.rules.on[i]));
     m.addSeparator();
-    m.addItem(PopupMenu::Item(ru("Разрешить ход на тритон")).setID(50).setTicked(s.rules.allowTritoneLeap));
+    m.addItem(PopupMenu::Item(tr("Разрешить ход на тритон")).setID(50).setTicked(s.rules.allowTritoneLeap));
     PopupMenu leap;
-    for (int v : {5, 7, 9, 12}) leap.addItem(PopupMenu::Item(String(v) + ru(" полутонов")).setID(100 + v).setTicked(s.rules.maxLeap == v));
-    m.addSubMenu(ru("Наибольший скачок"), leap);
+    for (int v : {5, 7, 9, 12}) leap.addItem(PopupMenu::Item(tr(String(v) + ru(" полутонов"))).setID(100 + v).setTicked(s.rules.maxLeap == v));
+    m.addSubMenu(tr("Наибольший скачок"), leap);
     m.showMenuAsync(PopupMenu::Options().withTargetComponent(rules), [safe = SafePointer<ControlStrip>(this)](int id) {
         if (!safe || id == 0) return;
         safe->set([id](Settings& s2) {
@@ -262,11 +272,11 @@ void ControlStrip::paint(Graphics& g) {
         Rectangle<int> r(s.x, 0, s.w, getHeight());
         g.setColour(style::panel); g.fillRoundedRectangle(r.toFloat(), 3.0f);
         g.setColour(style::header); g.fillRoundedRectangle(r.removeFromTop(19).toFloat(), 3.0f);
-        g.setColour(style::text); g.setFont(style::font(11.0f, true)); g.drawText(s.title, s.x + 8, 0, s.w - 10, 19, Justification::centredLeft, false);
+        g.setColour(style::text); g.setFont(style::font(11.0f, true)); g.drawText(tr(s.title), s.x + 8, 0, s.w - 10, 19, Justification::centredLeft, false);
     }
     g.setFont(style::font(11.0f)); g.setColour(style::dim);
     for (auto& r : rows) if (r.label.isNotEmpty())
-        g.drawText(r.label, sections[(size_t) r.section].x + 8, 24 + r.row * 25, 62, 20, Justification::centredLeft, true);
+        g.drawText(tr(r.label), sections[(size_t) r.section].x + 8, 24 + r.row * 25, 62, 20, Justification::centredLeft, true);
 }
 void ControlStrip::resized() {
     for (auto& r : rows) {

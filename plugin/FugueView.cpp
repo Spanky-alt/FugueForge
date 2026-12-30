@@ -99,7 +99,7 @@ void FugueView::paint(Graphics& g) {
     g.setColour(style::panel); g.fillRect(0, 0, right, kRuler);
     if (!result) {
         g.setColour(style::dim); g.setFont(style::font(13.0f));
-        g.drawFittedText(proc.isGenerating() ? ru("Сочиняю…") : ru("Здесь появится фуга.\nНажмите «Сгенерировать»."), getLocalBounds().withTrimmedLeft(kHead), Justification::centred, 2);
+        g.drawFittedText(proc.isGenerating() ? tr("Сочиняю…") : tr("Здесь появится фуга.\nНажмите «Сгенерировать»."), getLocalBounds().withTrimmedLeft(kHead), Justification::centred, 2);
     } else {
         Graphics::ScopedSaveState ss(g);
         g.reduceClipRegion(kHead, 0, right - kHead, getHeight());
@@ -154,7 +154,7 @@ void FugueView::paint(Graphics& g) {
             g.setColour(style::blue);
             const float dash[] = {5.0f, 4.0f};
             g.drawDashedLine({x, (float) kRuler, x, (float) getHeight()}, dash, 2, 1.5f);
-            g.setFont(style::font(10.0f, true)); g.drawText(ru("ось симметрии"), (int) x + 5, getHeight() - 16, 100, 14, Justification::centredLeft, false);
+            g.setFont(style::font(10.0f, true)); g.drawText(tr("ось симметрии"), (int) x + 5, getHeight() - 16, 100, 14, Justification::centredLeft, false);
             auto& a = result->modules[0]; auto& b = result->modules[1];
             for (auto& n : a.notes) for (auto& k : b.notes) if (n.src == k.src) {
                 const bool on = pickModule >= 0 && pickNote >= 0 && result->modules[(size_t) pickModule].notes[(size_t) pickNote].src == n.src;
@@ -192,7 +192,7 @@ void FugueView::paint(Graphics& g) {
         g.setColour(style::panel); g.fillRect(r);
         g.setColour(overlay ? style::voiceColour(v) : style::dim); g.fillRect(r.withWidth(3).withTrimmedBottom(2));
         g.setColour(style::text); g.setFont(style::font(10.5f));
-        g.drawText(String(v + 1) + " " + ru(names[lanes()][v]), r.withTrimmedLeft(6).withHeight(17), Justification::centredLeft, true);
+        g.drawText(String(v + 1) + " " + tr(names[lanes()][v]), r.withTrimmedLeft(6).withHeight(17), Justification::centredLeft, true);
         g.setColour(style::line); g.fillRect(0, r.getBottom() - 1, kHead, 1);
     }
     g.setColour(style::line); g.fillRect(kHead - 1, 0, 1, getHeight()); g.fillRect(0, kRuler - 1, right, 1);
@@ -202,13 +202,13 @@ String FugueView::pickText() const {
     if (!hasPick() || !result) return {};
     auto& m = result->modules[(size_t) pickModule];
     auto& n = m.notes[(size_t) pickNote];
-    String s = ru("Голос ") + String(m.voice + 1) + ": " + ru(m.formula.empty() || m.formula == "user" ? moduleKindRu(m.kind) : m.formula.c_str());
-    if (m.formula != moduleKindRu(m.kind)) s << " (" << ru(moduleKindRu(m.kind)) << ")";
-    s << "\n" << ru(pitchName(n.pitch)) << ru(", такт ") << style::beatText(n.start) << ru(", длина ") << String(n.dur / (double) kPpq, 2) << ru(" дол.");
+    String s = tr(ru("Голос ") + String(m.voice + 1)) + ": " + tr(m.formula.empty() || m.formula == "user" ? moduleKindRu(m.kind) : m.formula.c_str());
+    if (m.formula != moduleKindRu(m.kind)) s << " (" << tr(moduleKindRu(m.kind)) << ")";
+    s << "\n" << tr(ru(pitchName(n.pitch)) + ru(", такт ") + style::beatText(n.start) + ru(", длина ") + String(n.dur / (double) kPpq, 2) + ru(" дол."));
     auto p = proc.current().project;
     if (n.src >= 0 && n.src < (int) p->subject.size())
-        s << "\n" << ru("Нота темы №") << String(n.src + 1) << ": " << ru(pitchName(p->subject[(size_t) n.src].pitch)) << ru(" → ") << ru(pitchName(n.pitch));
-    if (n.locked) s << "\n" << ru("Зафиксирована: двойной щелчок снимет фиксацию");
+        s << "\n" << tr(ru("Нота темы №") + String(n.src + 1)) << ": " << ru(pitchName(p->subject[(size_t) n.src].pitch)) << ru(" → ") << ru(pitchName(n.pitch));
+    if (n.locked) s << "\n" << tr("Зафиксирована: двойной щелчок снимет фиксацию");
     return s;
 }
 void FugueView::mouseDown(const MouseEvent& e) {

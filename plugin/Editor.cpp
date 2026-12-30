@@ -11,7 +11,7 @@ void FugueEditor::DragHandle::paint(Graphics& g) {
     g.setColour(style::line); g.drawRoundedRectangle(r, 2.0f, 1.0f);
     g.setColour(on ? style::blue : style::dim.withAlpha(0.5f));
     for (int y = 0; y < 3; ++y) for (int x = 0; x < 2; ++x) g.fillRect(6 + x * 4, 5 + y * 4, 2, 2);
-    g.setFont(style::font()); g.drawText(ru("Тащите MIDI"), getLocalBounds().withTrimmedLeft(17), Justification::centredLeft, true);
+    g.setFont(style::font()); g.drawText(tr("Тащите MIDI"), getLocalBounds().withTrimmedLeft(17), Justification::centredLeft, true);
 }
 void FugueEditor::DragHandle::mouseDrag(const MouseEvent& e) {
     if (started || e.getDistanceFromDragStart() < 6) return;
@@ -28,12 +28,13 @@ FugueEditor::FugueEditor(FugueProcessor& p) : AudioProcessorEditor(p), roll(p), 
     setLookAndFeel(&look);
     setWantsKeyboardFocus(true);
     for (auto* c : std::initializer_list<Component*>{&roll, &view, &divider, &generate, &again, &playFugue, &playTheme, &stopButton, &undoButton, &redoButton, &fileButton,
-             &exportButton, &dragHandle, &midiOut, &follow, &stripButton, &gain, &startBar, &themeMax, &fugueMax, &pencil, &step, &clear, &demos, &insert, &record, &layer, &opR, &opI, &opRI, &tUp, &tDown,
+             &exportButton, &dragHandle, &midiOut, &follow, &stripButton, &language, &gain, &startBar, &themeMax, &fugueMax, &pencil, &step, &clear, &demos, &insert, &record, &layer, &opR, &opI, &opRI, &tUp, &tDown,
              &slower, &faster, &grid, &length, &firstNote, &layout, &labels, &lock, &fit, &issues, &stripView}) addAndMakeVisible(c);
     stripView.setViewedComponent(&strip, false);
     stripView.setScrollBarsShown(false, true);
     stripView.setScrollBarThickness(8);
 
+    help(language, "Язык интерфейса: русский или английский. Выбор запоминается для всех проектов.");
     help(generate, "Сочинить фугу по теме с текущими настройками.");
     help(again, "Следующий вариант: Seed увеличивается на 1, после 100 снова 1.");
     help(playFugue, "Воспроизвести фугу внутри плагина. Пробел — пуск и стоп. Когда играет Live, фуга идёт за его транспортом.");
@@ -83,9 +84,15 @@ FugueEditor::FugueEditor(FugueProcessor& p) : AudioProcessorEditor(p), roll(p), 
     followLink = std::make_unique<AudioProcessorValueTreeState::ButtonAttachment>(proc.params, "follow", follow);
     gainLink = std::make_unique<AudioProcessorValueTreeState::SliderAttachment>(proc.params, "gain", gain);
     startLink = std::make_unique<AudioProcessorValueTreeState::SliderAttachment>(proc.params, "startBar", startBar);
-    gain.textFromValueFunction = [](double v) { return (v <= -59.9 ? ru("−∞") : String(v, 1)) + ru(" дБ"); };
-    startBar.textFromValueFunction = [](double v) { return ru("с такта ") + String((int) v); };
+    gain.textFromValueFunction = [](double v) { return tr((v <= -59.9 ? ru("−∞") : String(v, 1)) + ru(" дБ")); };
+    startBar.textFromValueFunction = [](double v) { return tr(ru("с такта ") + String((int) v)); };
     gain.updateText(); startBar.updateText();
+    for (auto* b : language.buttons) b->getProperties().set("tint", (int64) style::dim.getARGB());      // quieter than the working controls
+    language.onPick = [this](int i) {
+        const bool saved = chooseLanguage(i == 1 ? Lang::En : Lang::Ru);
+        applyLanguage();
+        if (!saved) proc.say(ru("Язык переключён, но запомнить выбор не удалось."), true);
+    };
     stripButton.setClickingTogglesState(true); stripButton.setToggleState(true, dontSendNotification);
     stripButton.onClick = [this] { stripOpen = stripButton.getToggleState(); resized(); repaint(); };
     themeMax.onClick = [this] { setSplit(split == Split::Theme ? Split::Both : Split::Theme); };
@@ -115,7 +122,7 @@ FugueEditor::FugueEditor(FugueProcessor& p) : AudioProcessorEditor(p), roll(p), 
     for (auto& g : std::initializer_list<std::pair<const char*, int>>{{"1/4", 480}, {"1/8", 240}, {"1/8T", 160}, {"1/16", 120}, {"1/16T", 80}, {"1/32", 60}}) grid.addItem(g.first, g.second);
     grid.onChange = [this] { proc.edit([this](Project& x) { x.grid = grid.getSelectedId(); }, false); };
     length.onValueChange = [this] { proc.edit([this](Project& x) { x.subjectLength = (int) length.getValue() * kPpq; }, true, "length"); };
-    length.textFromValueFunction = [](double v) { return String((int) v) + ru(" дол."); };
+    length.textFromValueFunction = [](double v) { return tr(String((int) v) + ru(" дол.")); };
     firstNote.textFromValueFunction = [](double v) { return ru(pitchName((int) v)); };
     firstNote.onValueChange = [this] {
         const int to = (int) firstNote.getValue();
@@ -141,13 +148,13 @@ FugueEditor::FugueEditor(FugueProcessor& p) : AudioProcessorEditor(p), roll(p), 
     strip.onApplyToTheme = [this](const Transformation& t) { quick(t); };
     // Buttons must not steal the space bar and the arrows from the editor.
     for (auto* c : getChildren()) if (dynamic_cast<TextButton*>(c)) { c->setWantsKeyboardFocus(false); c->setMouseClickGrabsKeyboardFocus(false); }
-    for (auto* s : {&layer, &layout}) for (auto* b : s->buttons) { b->setWantsKeyboardFocus(false); b->setMouseClickGrabsKeyboardFocus(false); }
+    for (auto* s : {&layer, &layout, &language}) for (auto* b : s->buttons) { b->setWantsKeyboardFocus(false); b->setMouseClickGrabsKeyboardFocus(false); }
 
     proc.addChangeListener(this);
     setResizable(true, true);
     setResizeLimits(980, 560, 3840, 2160);
     setSize(1232, 760);
-    modelChanged();
+    applyLanguage();
     startTimerHz(30);
 }
 FugueEditor::~FugueEditor() {
@@ -157,6 +164,13 @@ FugueEditor::~FugueEditor() {
     if (dragFolder.isDirectory()) dragFolder.deleteRecursively();       // our own temporary folder
     setLookAndFeel(nullptr);
 }
+void FugueEditor::applyLanguage() {
+    shownLang = lang();
+    language.set(shownLang == Lang::En ? 1 : 0);
+    retranslate(*this);
+    strip.languageChanged();
+    modelChanged();
+}
 void FugueEditor::setSplit(Split s) { split = s; resized(); repaint(); }
 void FugueEditor::quick(const Transformation& t) { roll.transformSelection([&](const Notes& n, TransformContext& c) { return apply(t, n, c); }); }
 
@@ -164,8 +178,9 @@ void FugueEditor::resized() {
     auto r = getLocalBounds();
     topArea = r.removeFromTop(30);
     auto t = topArea.reduced(6, 5);
-    t.removeFromLeft(84);
-    const double squeeze = jmin(1.0, getWidth() / 1100.0);      // the top bar needs 1100 px at full size
+    showName = getWidth() >= 1170;                              // a narrow window gives the place of the name to the buttons
+    t.removeFromLeft(showName ? 84 : 22);
+    const double squeeze = jmin(1.0, getWidth() / 1108.0);      // without the name the top bar needs 1108 px at full size
     auto put = [](Rectangle<int>& row, Component& c, int w, int gap = 3) { c.setBounds(row.removeFromLeft(w)); row.removeFromLeft(gap); };
     auto putT = [&](Component& c, int w, int gap = 3) { put(t, c, (int) (w * squeeze), gap); };
     putT(generate, 100); putT(again, 116, 10);
@@ -174,7 +189,7 @@ void FugueEditor::resized() {
     putT(fileButton, 44); putT(exportButton, 98); putT(dragHandle, 92, 10);
     auto right = t;
     auto putR = [&](Component& c, int w, int gap = 3) { w = (int) (w * squeeze); c.setBounds(right.removeFromRight(w)); right.removeFromRight(gap); };
-    putR(gain, 62, 6); putR(midiOut, 62, 6); putR(startBar, 76); putR(follow, 48);
+    putR(language, 66, 6); putR(gain, 62, 6); putR(midiOut, 62, 6); putR(startBar, 76); putR(follow, 48);
 
     infoArea = r.removeFromBottom(22);
     auto info = infoArea.reduced(4, 2);
@@ -238,29 +253,29 @@ void FugueEditor::drawLegend(Graphics& g, Rectangle<int> r) {
         g.setColour(c); g.fillRect(a.removeFromLeft(9).withSizeKeepingCentre(9, 9));
         g.setColour(style::dim); g.drawText(s, a.withTrimmedLeft(5), Justification::centredLeft, false);
     };
-    if (view.overlay) { for (int v = 0; v < proc.current().project->settings.voices; ++v) item(style::voiceColour(v), ru("Голос ") + String(v + 1)); return; }
-    item(style::moduleColour(K::Subject), ru("S тема")); item(style::moduleColour(K::Answer), ru("A ответ")); item(style::moduleColour(K::Countersubject), ru("CS противосложение"));
-    item(style::moduleColour(K::Episode), ru("E эпизод")); item(style::moduleColour(K::Free), ru("свободно")); item(style::moduleColour(K::Stretto), ru("стретто"));
-    item(style::moduleColour(K::Pedal), ru("педаль")); item(style::moduleColour(K::Cadence), ru("каденция"));
+    if (view.overlay) { for (int v = 0; v < proc.current().project->settings.voices; ++v) item(style::voiceColour(v), tr(ru("Голос ") + String(v + 1))); return; }
+    item(style::moduleColour(K::Subject), tr("S тема")); item(style::moduleColour(K::Answer), tr("A ответ")); item(style::moduleColour(K::Countersubject), tr("CS противосложение"));
+    item(style::moduleColour(K::Episode), tr("E эпизод")); item(style::moduleColour(K::Free), tr("свободно")); item(style::moduleColour(K::Stretto), tr("стретто"));
+    item(style::moduleColour(K::Pedal), tr("педаль")); item(style::moduleColour(K::Cadence), tr("каденция"));
 }
 void FugueEditor::paint(Graphics& g) {
     g.fillAll(style::back);
     g.setColour(style::header); g.fillRect(topArea);
     g.setColour(proc.sounding ? style::accent : style::dim); g.fillEllipse(9, (float) topArea.getCentreY() - 4, 8, 8);
-    g.setColour(style::text); g.setFont(style::font(12.0f, true)); g.drawText("FugueForge", 22, 0, 74, topArea.getBottom(), Justification::centredLeft, false);
+    g.setColour(style::text); g.setFont(style::font(12.0f, true)); if (showName) g.drawText("FugueForge", 22, 0, 74, topArea.getBottom(), Justification::centredLeft, false);
     for (int i = 0; i < 2; ++i) {
         auto t = i ? fugueTitle : themeTitle;
         if (t.isEmpty()) continue;
         g.setColour(style::panel); g.fillRect(t.withHeight(48));
-        g.setColour(style::text); g.setFont(style::font(11.5f, true)); g.drawText(i ? ru("Фуга") : ru("Секвенсор"), t.withTrimmedLeft(8), Justification::centredLeft, false);
+        g.setColour(style::text); g.setFont(style::font(11.5f, true)); g.drawText(i ? tr("Фуга") : tr("Секвенсор"), t.withTrimmedLeft(8), Justification::centredLeft, false);
         if (i) drawLegend(g, Rectangle<int>(t.getX() + 8, t.getBottom(), t.getWidth() - 12, 22));
         else {
             auto b = Rectangle<int>(t.getX(), roll.getBottom(), t.getWidth(), 24);
             g.setColour(style::panel); g.fillRect(b);
             g.setColour(style::dim); g.setFont(style::font(11.0f));
-            g.drawText(ru("Сетка"), grid.getBounds().translated(-38, 0).withWidth(38), Justification::centredLeft, false);
-            g.drawText(ru("Длина"), length.getBounds().translated(-40, 0).withWidth(38), Justification::centredLeft, false);
-            g.drawText(ru("Начало с"), firstNote.getBounds().translated(-60, 0).withWidth(58), Justification::centredLeft, false);
+            g.drawText(tr("Сетка"), grid.getBounds().translated(-38, 0).withWidth(38), Justification::centredLeft, false);
+            g.drawText(tr("Длина"), length.getBounds().translated(-40, 0).withWidth(38), Justification::centredLeft, false);
+            g.drawText(tr("Начало с"), firstNote.getBounds().translated(-60, 0).withWidth(58), Justification::centredLeft, false);
         }
     }
     g.setColour(style::panel); g.fillRect(infoArea);
@@ -268,7 +283,7 @@ void FugueEditor::paint(Graphics& g) {
     const bool showHelp = infoText.isNotEmpty();
     g.setColour(showHelp ? style::dim : proc.statusIsError ? style::bad : style::text);
     g.setFont(style::font(11.5f));
-    g.drawFittedText(showHelp ? infoText : proc.status, r, Justification::centredLeft, 1, 0.75f);
+    g.drawFittedText(showHelp ? infoText : tr(proc.status), r, Justification::centredLeft, 1, 0.75f);
 }
 
 void FugueEditor::modelChanged() {
@@ -281,17 +296,17 @@ void FugueEditor::modelChanged() {
     const bool has = s.result != nullptr;
     exportButton.setEnabled(has); lock.setEnabled(has); fit.setEnabled(has); again.setEnabled(!s.project->settings.crabMode);
     grid.setSelectedId(s.project->grid, dontSendNotification);
-    if (grid.getSelectedId() != s.project->grid) grid.setText(String(s.project->grid) + ru(" тик."), dontSendNotification);
+    if (grid.getSelectedId() != s.project->grid) grid.setText(tr(String(s.project->grid) + ru(" тик.")), dontSendNotification);
     length.set(s.project->subjectLength / (double) kPpq);
     firstNote.setEnabled(!s.project->subject.empty());
     if (!s.project->subject.empty()) firstNote.set(s.project->subject.front().pitch);
-    generate.setButtonText(proc.isGenerating() ? ru("Сочиняю…") : ru("Сгенерировать"));
+    generate.setButtonText(proc.isGenerating() ? tr("Сочиняю…") : tr("Сгенерировать"));
     issueText.clear(); numViolations = 0;
     if (has) {
         numViolations = (int) s.result->violations.size();
-        for (auto& v : s.result->violations) issueText.add(style::beatText(v.tick) + "   " + ru(ruleNameRu(v.rule)) + ": " + ru(v.text));
-        for (auto& w : s.result->warnings) issueText.add(ru(w));
-        if (issueText.isEmpty()) issueText.add(ru("Нарушений нет."));
+        for (auto& v : s.result->violations) issueText.add(style::beatText(v.tick) + "   " + tr(ruleNameRu(v.rule)) + ": " + tr(v.text));
+        for (auto& w : s.result->warnings) issueText.add(tr(w));
+        if (issueText.isEmpty()) issueText.add(tr("Нарушений нет."));
     }
     issues.updateContent();
     issues.repaint();
@@ -310,11 +325,12 @@ void FugueEditor::listBoxItemClicked(int row, const MouseEvent&) {
 }
 
 void FugueEditor::timerCallback() {
+    if (shownLang != lang()) applyLanguage();        // switched in another instance of the plugin
     if (roll.notice.isNotEmpty() && Time::getMillisecondCounter() > noticeUntil) { roll.notice.clear(); roll.repaint(); }
     // Info line: help of the component under the mouse.
     String t;
     if (auto* c = Desktop::getInstance().getMainMouseSource().getComponentUnderMouse(); c && (c == this || isParentOf(c)))
-        for (; c && c != this; c = c->getParentComponent()) if (c->getProperties().contains("help")) { t = c->getProperties()["help"]; break; }
+        for (; c && c != this; c = c->getParentComponent()) if (c->getProperties().contains("help")) { t = tr(c->getProperties()["help"].toString()); break; }
     // Right after an action its outcome is more useful than the help of the button that was pressed.
     if (proc.status != lastStatus) { lastStatus = proc.status; statusUntil = Time::getMillisecondCounter() + 4000; }
     if (Time::getMillisecondCounter() < statusUntil || proc.isRecording()) t.clear();
@@ -342,11 +358,11 @@ bool FugueEditor::keyPressed(const KeyPress& k) {
 // ---- files ----
 void FugueEditor::fileMenu() {
     PopupMenu m;
-    m.addItem(1, ru("Открыть .fugue.json…")); m.addItem(2, ru("Сохранить как .fugue.json…"));
+    m.addItem(1, tr("Открыть .fugue.json…")); m.addItem(2, tr("Сохранить как .fugue.json…"));
     m.addSeparator();
-    m.addItem(3, ru("Загрузить тему из MIDI…")); m.addItem(4, ru("Экспорт фуги в MIDI…"), proc.current().result != nullptr);
+    m.addItem(3, tr("Загрузить тему из MIDI…")); m.addItem(4, tr("Экспорт фуги в MIDI…"), proc.current().result != nullptr);
     m.addSeparator();
-    m.addItem(5, ru("Копировать JSON")); m.addItem(6, ru("Вставить JSON"));
+    m.addItem(5, tr("Копировать JSON")); m.addItem(6, tr("Вставить JSON"));
     m.showMenuAsync(PopupMenu::Options().withTargetComponent(fileButton), [safe = SafePointer<FugueEditor>(this)](int id) {
         if (!safe) return;
         auto& p = safe->proc;
@@ -361,7 +377,7 @@ void FugueEditor::fileMenu() {
 void FugueEditor::demoMenu() {
     PopupMenu m;
     auto d = demoThemes();
-    for (size_t i = 0; i < d.size(); ++i) m.addItem((int) i + 1, ru(d[i].name));
+    for (size_t i = 0; i < d.size(); ++i) m.addItem((int) i + 1, tr(d[i].name));
     m.showMenuAsync(PopupMenu::Options().withTargetComponent(demos), [safe = SafePointer<FugueEditor>(this), d](int id) {
         if (!safe || id == 0) return;
         auto& src = d[(size_t) id - 1].project;
@@ -374,7 +390,7 @@ void FugueEditor::demoMenu() {
     });
 }
 void FugueEditor::openFile(bool midi) {
-    chooser = std::make_unique<FileChooser>(midi ? ru("Тема из MIDI") : ru("Открыть проект"), File::getSpecialLocation(File::userDocumentsDirectory), midi ? "*.mid;*.midi" : "*.json");
+    chooser = std::make_unique<FileChooser>(midi ? tr("Тема из MIDI") : tr("Открыть проект"), File::getSpecialLocation(File::userDocumentsDirectory), midi ? "*.mid;*.midi" : "*.json");
     chooser->launchAsync(FileBrowserComponent::openMode | FileBrowserComponent::canSelectFiles, [safe = SafePointer<FugueEditor>(this), midi](const FileChooser& c) {
         const auto f = c.getResult();
         if (!safe || f == File()) return;
@@ -424,7 +440,7 @@ void FugueEditor::pasteMelody() {
 }
 void FugueEditor::insertMenu() {
     PopupMenu m;
-    m.addItem(1, ru("Из буфера обмена (Ctrl+V)")); m.addItem(2, ru("Из MIDI-файла…"));
+    m.addItem(1, tr("Из буфера обмена (Ctrl+V)")); m.addItem(2, tr("Из MIDI-файла…"));
     m.showMenuAsync(PopupMenu::Options().withTargetComponent(insert), [safe = SafePointer<FugueEditor>(this)](int id) {
         if (!safe) return;
         if (id == 1) safe->pasteMelody();
@@ -442,7 +458,7 @@ void FugueEditor::filesDropped(const StringArray& files, int, int) {
 void FugueEditor::saveFile(bool midi) {
     if (midi && !proc.current().result) { proc.say(ru("Сначала сгенерируйте фугу.")); return; }
     auto start = File::getSpecialLocation(File::userDocumentsDirectory).getChildFile(midi ? "Fugue.mid" : "Fugue.fugue.json");
-    chooser = std::make_unique<FileChooser>(midi ? ru("Экспорт MIDI") : ru("Сохранить проект"), start, midi ? "*.mid" : "*.fugue.json");
+    chooser = std::make_unique<FileChooser>(midi ? tr("Экспорт MIDI") : tr("Сохранить проект"), start, midi ? "*.mid" : "*.fugue.json");
     chooser->launchAsync(FileBrowserComponent::saveMode | FileBrowserComponent::canSelectFiles | FileBrowserComponent::warnAboutOverwriting,
         [safe = SafePointer<FugueEditor>(this), midi](const FileChooser& c) {
             auto f = c.getResult();

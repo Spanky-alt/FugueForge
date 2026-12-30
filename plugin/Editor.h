@@ -18,6 +18,7 @@ public:
     ControlStrip strip;
     enum class Split { Both, Theme, Fugue };
     void setSplit(Split);
+    void applyLanguage();                       // shows everything in the current language
 
     // Bringing a melody into the sequencer.
     bool isInterestedInFileDrag(const juce::StringArray&) override;
@@ -57,6 +58,8 @@ private:
     bool stripOpen = true;
     juce::Rectangle<int> themeTitle, fugueTitle, infoArea, topArea;
     juce::String infoText, lastStatus;
+    fugue::Lang shownLang = fugue::Lang::Ru;
+    bool showName = true;
     juce::uint32 statusUntil = 0;
     int shownMelody = 0;
     bool wasSounding = false;
@@ -64,6 +67,7 @@ private:
     juce::TextButton generate{ru("Сгенерировать")}, again{ru("Перегенерировать")}, playFugue{ru("▶ Фуга")}, playTheme{ru("▶ Тема")}, stopButton{ru("■ Стоп")},
         undoButton{ru("↶")}, redoButton{ru("↷")}, fileButton{ru("Файл")}, exportButton{ru("Экспорт MIDI…")}, midiOut{"MIDI Out"}, follow{ru("Синхр.")}, stripButton{ru("Настройки")};
     NumBox gain{-60, 6, 0.1}, startBar{1, 999};
+    Segments language{{"RU", "ENG"}};
     DragHandle dragHandle{*this};
     Divider divider{*this};
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> midiOutLink, followLink;

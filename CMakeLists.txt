@@ -18,7 +18,7 @@ endif()
 include(FetchContent)
 
 add_library(fugue_core STATIC
-  core/Json.cpp core/Theory.cpp core/Transform.cpp core/Rules.cpp core/Model.cpp
+  core/Json.cpp core/Lang.cpp core/Theory.cpp core/Transform.cpp core/Rules.cpp core/Model.cpp
   core/Midi.cpp core/Solver.cpp core/Generator.cpp core/Crab.cpp core/Demos.cpp core/Melody.cpp)
 target_include_directories(fugue_core PUBLIC core)
 if(MSVC)
@@ -33,7 +33,7 @@ if(FUGUE_BUILD_TESTS)
   FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
   FetchContent_MakeAvailable(Catch2)
   list(APPEND CMAKE_MODULE_PATH ${Catch2_SOURCE_DIR}/extras)
-  add_executable(fugue_tests tests/test_transform.cpp tests/test_rules.cpp tests/test_io.cpp tests/test_generator.cpp)
+  add_executable(fugue_tests tests/test_transform.cpp tests/test_rules.cpp tests/test_io.cpp tests/test_generator.cpp tests/test_lang.cpp)
   target_link_libraries(fugue_tests PRIVATE fugue_core Catch2::Catch2WithMain)
   enable_testing()
   include(Catch)

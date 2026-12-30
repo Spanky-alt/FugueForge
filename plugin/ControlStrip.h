@@ -6,6 +6,7 @@ class ControlStrip : public juce::Component {
 public:
     explicit ControlStrip(FugueProcessor&);
     void modelChanged();
+    void languageChanged();     // the lists; retranslate() does the rest
     std::function<void(const fugue::Transformation&)> onApplyToTheme;
     void paint(juce::Graphics&) override;
     void resized() override;

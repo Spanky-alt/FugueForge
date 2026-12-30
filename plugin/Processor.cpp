@@ -5,18 +5,19 @@ using namespace fugue;
 
 static juce::AudioProcessorValueTreeState::ParameterLayout makeLayout() {
     using namespace juce;
+    loadLanguage();     // the host reads the parameter names once, when the plugin is loaded
     AudioProcessorValueTreeState::ParameterLayout l;
-    l.add(std::make_unique<AudioParameterFloat>(ParameterID{"gain", 1}, ru("Громкость"), NormalisableRange<float>(-60.0f, 6.0f, 0.1f), -3.0f,
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID{"gain", 1}, tr("Громкость"), NormalisableRange<float>(-60.0f, 6.0f, 0.1f), -3.0f,
                                                 AudioParameterFloatAttributes().withLabel("dB")));
-    l.add(std::make_unique<AudioParameterBool>(ParameterID{"follow", 1}, ru("Следовать за транспортом"), true));
+    l.add(std::make_unique<AudioParameterBool>(ParameterID{"follow", 1}, tr("Следовать за транспортом"), true));
     l.add(std::make_unique<AudioParameterBool>(ParameterID{"midiOut", 1}, "MIDI Out", false));
-    l.add(std::make_unique<AudioParameterInt>(ParameterID{"startBar", 1}, ru("Начать с такта"), 1, 999, 1));
+    l.add(std::make_unique<AudioParameterInt>(ParameterID{"startBar", 1}, tr("Начать с такта"), 1, 999, 1));
     for (int i = 1; i <= 5; ++i) {
         const String n(i);
-        l.add(std::make_unique<AudioParameterFloat>(ParameterID{"vol" + n, 1}, ru("Голос ") + n + ru(": громкость"), NormalisableRange<float>(-60.0f, 6.0f, 0.1f), 0.0f,
+        l.add(std::make_unique<AudioParameterFloat>(ParameterID{"vol" + n, 1}, tr(ru("Голос ") + n + ru(": громкость")), NormalisableRange<float>(-60.0f, 6.0f, 0.1f), 0.0f,
                                                     AudioParameterFloatAttributes().withLabel("dB")));
-        l.add(std::make_unique<AudioParameterBool>(ParameterID{"mute" + n, 1}, ru("Голос ") + n + ": Mute", false));
-        l.add(std::make_unique<AudioParameterBool>(ParameterID{"solo" + n, 1}, ru("Голос ") + n + ": Solo", false));
+        l.add(std::make_unique<AudioParameterBool>(ParameterID{"mute" + n, 1}, tr(ru("Голос ") + n + ": Mute"), false));
+        l.add(std::make_unique<AudioParameterBool>(ParameterID{"solo" + n, 1}, tr(ru("Голос ") + n + ": Solo"), false));
     }
     return l;
 }

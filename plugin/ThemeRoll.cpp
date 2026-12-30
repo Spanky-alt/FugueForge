@@ -90,7 +90,7 @@ void ThemeRoll::paint(Graphics& g) {
         if (playhead >= 0) { g.setColour(style::text); g.fillRect(xOf(playhead), (float) kRuler, 1.0f, (float) a.getHeight()); }
         if (project->subject.empty() && !editCounter) {
             g.setColour(style::dim); g.setFont(style::font(13.0f));
-            g.drawFittedText(ru("Нарисуйте тему: протяните мышью по сетке.\nИли перетащите сюда MIDI-файл, нажмите «Вставить» или выберите готовую в «Примерах»."), a.reduced(20), Justification::centred, 3);
+            g.drawFittedText(tr("Нарисуйте тему: протяните мышью по сетке.\nИли перетащите сюда MIDI-файл, нажмите «Вставить» или выберите готовую в «Примерах»."), a.reduced(20), Justification::centred, 3);
         }
     }
     // Keys.
@@ -127,12 +127,12 @@ void ThemeRoll::paint(Graphics& g) {
         auto box = a.reduced(12).withHeight(jmin(84, a.getHeight() - 24));
         g.setColour(style::panel); g.fillRect(box);
         g.setColour(style::bad); g.drawRect(box, 1);
-        g.setColour(style::text); g.setFont(style::font(12.5f)); g.drawFittedText(notice, box.reduced(10, 6), Justification::centred, 4, 0.85f);
+        g.setColour(style::text); g.setFont(style::font(12.5f)); g.drawFittedText(tr(notice), box.reduced(10, 6), Justification::centred, 4, 0.85f);
     }
     if (dropHover) {
         g.setColour(style::accent.withAlpha(0.12f)); g.fillRect(a);
         g.setColour(style::accent); g.drawRect(a, 2);
-        g.setFont(style::font(14.0f, true)); g.drawText(editCounter ? ru("Вставить как противосложение") : ru("Вставить как тему"), a, Justification::centred, false);
+        g.setFont(style::font(14.0f, true)); g.drawText(editCounter ? tr("Вставить как противосложение") : tr("Вставить как тему"), a, Justification::centred, false);
     }
 }
 

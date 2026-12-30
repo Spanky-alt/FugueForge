@@ -174,3 +174,14 @@ void Segments::resized() {
     const int n = buttons.size();
     for (int i = 0; i < n; ++i) buttons[i]->setBounds(getWidth() * i / n, 0, getWidth() * (i + 1) / n - getWidth() * i / n - (i < n - 1 ? 1 : 0), getHeight());
 }
+void retranslate(Component& c) {
+    auto& p = c.getProperties();
+    if (auto* b = dynamic_cast<Button*>(&c)) {
+        if (!p.contains("text")) p.set("text", b->getButtonText());
+        b->setButtonText(tr(p["text"].toString()));
+    }
+    if (auto* s = dynamic_cast<Slider*>(&c)) s->updateText();
+    if (p.contains("title")) c.setTitle(tr(p["title"].toString()));
+    for (auto* child : c.getChildren()) retranslate(*child);
+    c.repaint();
+}
