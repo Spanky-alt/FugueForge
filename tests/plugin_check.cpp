@@ -182,6 +182,12 @@ static void recording() {
             if (hostRuns) { h.ppq += per; if (h.looping && h.ppq >= h.loopB - 1e-9) h.ppq -= h.loopB - h.loopA; }
         }
     };
+    // The take must end by itself. How soon depends on how busy the computer is, so wait for the event, not for a time.
+    auto ended = [&] {
+        for (int i = 0; i < 1000 && p.isRecording(); ++i) pump(10);
+        EXPECT(!p.isRecording());
+        for (int i = 0; e && i < 200 && lit(); ++i) pump(10);
+    };
     auto check = [&](int line) {
         const auto x = *p.current().project;
         bool same = x.subject.size() == clip.subject.size();
@@ -195,32 +201,32 @@ static void recording() {
     };
     // Clip in the arrangement at bar 5, Live is stopped at the end.
     click(*e, "● Запись"); EXPECT(p.isRecording());
-    h.ppq = 14; play(11, 16, 0, true); play(0.2, 0, 0, false); pump(150); check(__LINE__);
+    h.ppq = 14; play(11, 16, 0, true); play(0.2, 0, 0, false); ended(); check(__LINE__);
     EXPECT(!fugueSounded);
     // Looped session clip, finished with the button in the middle of the third pass; Live keeps running.
     h.ppq = 0; click(*e, "● Запись"); play(18, 0, 8, true); EXPECT(p.isRecording()); clickAtOnce(*e, "● Запись"); pump(30); check(__LINE__);
     play(2, 1000, 0, true); EXPECT(!fugueSounded);              // stays silent until asked to play
     play(0.2, 1000, 0, false);
     // Arrangement cycle exactly over the clip: the take ends at the seam.
-    h.ppq = 4; h.looping = true; h.loopA = 4; h.loopB = 12; click(*e, "● Запись"); play(12, 4, 0, true); pump(150); check(__LINE__);
+    h.ppq = 4; h.looping = true; h.loopA = 4; h.loopB = 12; click(*e, "● Запись"); play(12, 4, 0, true); ended(); check(__LINE__);
     h.looping = false; play(0.2, 1000, 0, false);
     // Played by hand with Live stopped: the first note is the downbeat.
     click(*e, "● Запись"); play(12, 1.37, 0, false); click(*e, "● Запись"); pump(30); check(__LINE__);
     // The clip is over but Live runs on: the take ends by itself and the button goes out.
     h.ppq = 0; click(*e, "● Запись"); pump(60); EXPECT(lit());
-    play(11, 0, 0, true); pump(100); EXPECT(p.isRecording()); play(3, 1000, 0, true); pump(150); EXPECT(!lit()); check(__LINE__);
+    play(11, 0, 0, true); pump(100); EXPECT(p.isRecording()); play(3, 1000, 0, true); ended(); EXPECT(!lit()); check(__LINE__);
     play(0.2, 1000, 0, false);
     // The same for a looped clip, soon after the third pass begins.
-    h.ppq = 0; live = true; click(*e, "● Запись"); play(18.5, 0, 8, true); live = false; pump(150); EXPECT(!lit()); check(__LINE__);
+    h.ppq = 0; live = true; click(*e, "● Запись"); play(18.5, 0, 8, true); live = false; ended(); EXPECT(!lit()); check(__LINE__);
     play(0.2, 1000, 0, false);
     // Live stops calling the plugin at all.
-    h.ppq = 0; click(*e, "● Запись"); play(8.2, 0, 0, true); pump(1200); EXPECT(!lit()); check(__LINE__);
+    h.ppq = 0; click(*e, "● Запись"); play(8.2, 0, 0, true); ended(); EXPECT(!lit()); check(__LINE__);
     play(0.2, 1000, 0, false);
     // Nothing arrives: nothing changes.
     const auto before = p.saveText();
     click(*e, "● Запись"); play(2, 1000, 0, true); click(*e, "● Запись"); EXPECT(p.saveText() == before); EXPECT(!p.isRecording());
     // Closing the window does not break a take.
-    h.ppq = 0; click(*e, "● Запись"); e.reset(); play(9, 0, 0, true); play(0.2, 0, 0, false); pump(150); check(__LINE__);
+    h.ppq = 0; click(*e, "● Запись"); e.reset(); play(9, 0, 0, true); play(0.2, 0, 0, false); ended(); check(__LINE__);
     p.startRecording(false);        // destroyed while armed
     p.setPlayHead(nullptr);
 }
