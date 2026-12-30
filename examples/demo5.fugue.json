@@ -1,0 +1,802 @@
+{
+  "format": "fugueforge",
+  "version": 2,
+  "project": {
+    "ppq": 480,
+    "subjectLengthTicks": 3840,
+    "gridTicks": 120,
+    "subject": [
+      {"pitch": 69, "startTicks": 0, "durTicks": 480, "velocity": 96},
+      {"pitch": 68, "startTicks": 480, "durTicks": 480, "velocity": 96},
+      {"pitch": 67, "startTicks": 960, "durTicks": 480, "velocity": 96},
+      {"pitch": 66, "startTicks": 1440, "durTicks": 480, "velocity": 96},
+      {"pitch": 65, "startTicks": 1920, "durTicks": 480, "velocity": 96},
+      {"pitch": 64, "startTicks": 2400, "durTicks": 480, "velocity": 96},
+      {"pitch": 69, "startTicks": 2880, "durTicks": 480, "velocity": 96}
+    ],
+    "countersubject": [],
+    "settings": {
+      "voices": 3,
+      "key": {"tonic": 9, "mode": "minor"},
+      "answer": "tonal",
+      "plan": "P S",
+      "episodeBars": 1,
+      "stretto": false,
+      "strettoOffset": 960,
+      "strettoTranspose": 99,
+      "pedal": false,
+      "strict": true,
+      "density": 50,
+      "seed": 1,
+      "beamWidth": 48,
+      "rules": {"strongDissonance": true, "weakDissonance": true, "parallels": true, "hiddenPerfect": true, "leadingTone": true, "melodic": true, "range": true, "crossing": true, "cadence": true, "maxLeap": 12, "allowTritoneLeap": false},
+      "ranges": [],
+      "voiceTransforms": [],
+      "entryTransforms": [],
+      "crabMode": false,
+      "crabOffset": 0,
+      "crabInterval": 99
+    },
+    "lockedNotes": [],
+    "ui": {}
+  },
+  "result": {
+    "voices": 3,
+    "lengthTicks": 34560,
+    "seed": 1,
+    "cost": -21,
+    "keys": [
+      {"tonic": 9, "mode": "minor", "startTicks": 0},
+      {"tonic": 4, "mode": "minor", "startTicks": 3840},
+      {"tonic": 9, "mode": "minor", "startTicks": 7680},
+      {"tonic": 0, "mode": "major", "startTicks": 13440},
+      {"tonic": 2, "mode": "minor", "startTicks": 19200},
+      {"tonic": 9, "mode": "minor", "startTicks": 24960}
+    ],
+    "ranges": [
+      {"lo": 60, "hi": 81},
+      {"lo": 53, "hi": 74},
+      {"lo": 40, "hi": 62}
+    ],
+    "modules": [
+      {
+        "kind": "subject",
+        "voice": 0,
+        "startTicks": 0,
+        "lengthTicks": 3840,
+        "entry": 0,
+        "label": "S",
+        "formula": "S",
+        "notes": [
+          {"pitch": 69, "startTicks": 0, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 68, "startTicks": 480, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 67, "startTicks": 960, "durTicks": 480, "velocity": 96, "src": 2},
+          {"pitch": 66, "startTicks": 1440, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 65, "startTicks": 1920, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 64, "startTicks": 2400, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 69, "startTicks": 2880, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 0,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 72, "startTicks": 3360, "durTicks": 480, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "countersubject",
+        "voice": 0,
+        "startTicks": 3840,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "CS",
+        "formula": "CS (к ответу)",
+        "notes": [
+          {"pitch": 67, "startTicks": 3840, "durTicks": 360, "velocity": 84},
+          {"pitch": 69, "startTicks": 4200, "durTicks": 120, "velocity": 84},
+          {"pitch": 71, "startTicks": 4320, "durTicks": 240, "velocity": 84},
+          {"pitch": 69, "startTicks": 4560, "durTicks": 480, "velocity": 84},
+          {"pitch": 67, "startTicks": 5040, "durTicks": 240, "velocity": 84},
+          {"pitch": 64, "startTicks": 5280, "durTicks": 240, "velocity": 84},
+          {"pitch": 62, "startTicks": 5520, "durTicks": 240, "velocity": 84},
+          {"pitch": 64, "startTicks": 5760, "durTicks": 480, "velocity": 84},
+          {"pitch": 66, "startTicks": 6240, "durTicks": 480, "velocity": 84},
+          {"pitch": 64, "startTicks": 6720, "durTicks": 240, "velocity": 84},
+          {"pitch": 67, "startTicks": 6960, "durTicks": 720, "velocity": 84}
+        ]
+      },
+      {
+        "kind": "answer",
+        "voice": 1,
+        "startTicks": 3840,
+        "lengthTicks": 3840,
+        "entry": 1,
+        "label": "A",
+        "formula": "A",
+        "notes": [
+          {"pitch": 64, "startTicks": 3840, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 63, "startTicks": 4320, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 62, "startTicks": 4800, "durTicks": 480, "velocity": 96, "src": 2},
+          {"pitch": 61, "startTicks": 5280, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 60, "startTicks": 5760, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 59, "startTicks": 6240, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 64, "startTicks": 6720, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 3840,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 64, "startTicks": 7200, "durTicks": 240, "velocity": 74},
+          {"pitch": 66, "startTicks": 7440, "durTicks": 480, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 7680,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 69, "startTicks": 7680, "durTicks": 360, "velocity": 74},
+          {"pitch": 71, "startTicks": 8040, "durTicks": 120, "velocity": 74},
+          {"pitch": 74, "startTicks": 8160, "durTicks": 840, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 7680,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 64, "startTicks": 7920, "durTicks": 240, "velocity": 74},
+          {"pitch": 62, "startTicks": 8160, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 8400, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 8640,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 72, "startTicks": 9000, "durTicks": 120, "velocity": 74},
+          {"pitch": 71, "startTicks": 9120, "durTicks": 240, "velocity": 74},
+          {"pitch": 68, "startTicks": 9360, "durTicks": 480, "velocity": 74},
+          {"pitch": 67, "startTicks": 9840, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 10080, "durTicks": 240, "velocity": 74},
+          {"pitch": 66, "startTicks": 10320, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 10560, "durTicks": 360, "velocity": 74},
+          {"pitch": 74, "startTicks": 10920, "durTicks": 120, "velocity": 74},
+          {"pitch": 76, "startTicks": 11040, "durTicks": 240, "velocity": 74},
+          {"pitch": 71, "startTicks": 11280, "durTicks": 480, "velocity": 74},
+          {"pitch": 69, "startTicks": 11760, "durTicks": 240, "velocity": 74},
+          {"pitch": 64, "startTicks": 12000, "durTicks": 240, "velocity": 74},
+          {"pitch": 65, "startTicks": 12240, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "countersubject",
+        "voice": 1,
+        "startTicks": 8640,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "CS",
+        "formula": "CS",
+        "notes": [
+          {"pitch": 60, "startTicks": 8640, "durTicks": 360, "velocity": 84},
+          {"pitch": 62, "startTicks": 9000, "durTicks": 120, "velocity": 84},
+          {"pitch": 64, "startTicks": 9120, "durTicks": 240, "velocity": 84},
+          {"pitch": 62, "startTicks": 9360, "durTicks": 480, "velocity": 84},
+          {"pitch": 60, "startTicks": 9840, "durTicks": 240, "velocity": 84},
+          {"pitch": 57, "startTicks": 10080, "durTicks": 240, "velocity": 84},
+          {"pitch": 55, "startTicks": 10320, "durTicks": 240, "velocity": 84},
+          {"pitch": 57, "startTicks": 10560, "durTicks": 480, "velocity": 84},
+          {"pitch": 59, "startTicks": 11040, "durTicks": 480, "velocity": 84},
+          {"pitch": 57, "startTicks": 11520, "durTicks": 240, "velocity": 84},
+          {"pitch": 60, "startTicks": 11760, "durTicks": 720, "velocity": 84}
+        ]
+      },
+      {
+        "kind": "subject",
+        "voice": 2,
+        "startTicks": 8640,
+        "lengthTicks": 3840,
+        "entry": 2,
+        "label": "S",
+        "formula": "S",
+        "notes": [
+          {"pitch": 57, "startTicks": 8640, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 56, "startTicks": 9120, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 55, "startTicks": 9600, "durTicks": 480, "velocity": 96, "src": 2},
+          {"pitch": 54, "startTicks": 10080, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 53, "startTicks": 10560, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 52, "startTicks": 11040, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 57, "startTicks": 11520, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 2,
+        "startTicks": 8640,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 57, "startTicks": 12000, "durTicks": 240, "velocity": 74},
+          {"pitch": 52, "startTicks": 12240, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "episode",
+        "voice": 0,
+        "startTicks": 12480,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "E",
+        "formula": "мотив темы с доли 4, сдвиг на 0 ступ.",
+        "notes": [
+          {"pitch": 66, "startTicks": 12480, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 65, "startTicks": 12960, "durTicks": 480, "velocity": 96, "src": 4}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 12480,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 67, "startTicks": 13440, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 13680, "durTicks": 240, "velocity": 74},
+          {"pitch": 67, "startTicks": 13920, "durTicks": 240, "velocity": 74},
+          {"pitch": 71, "startTicks": 14160, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 12480,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 62, "startTicks": 12480, "durTicks": 360, "velocity": 74},
+          {"pitch": 57, "startTicks": 12840, "durTicks": 120, "velocity": 74},
+          {"pitch": 60, "startTicks": 12960, "durTicks": 240, "velocity": 74},
+          {"pitch": 62, "startTicks": 13200, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 2,
+        "startTicks": 12480,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 50, "startTicks": 12480, "durTicks": 360, "velocity": 74},
+          {"pitch": 54, "startTicks": 12840, "durTicks": 120, "velocity": 74},
+          {"pitch": 57, "startTicks": 12960, "durTicks": 240, "velocity": 74},
+          {"pitch": 53, "startTicks": 13200, "durTicks": 240, "velocity": 74},
+          {"pitch": 48, "startTicks": 13440, "durTicks": 360, "velocity": 74},
+          {"pitch": 50, "startTicks": 13800, "durTicks": 120, "velocity": 74},
+          {"pitch": 52, "startTicks": 13920, "durTicks": 240, "velocity": 74},
+          {"pitch": 50, "startTicks": 14160, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "episode",
+        "voice": 1,
+        "startTicks": 13440,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "E",
+        "formula": "мотив темы с доли 4, сдвиг на 4 ступ.",
+        "notes": [
+          {"pitch": 64, "startTicks": 13440, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 64, "startTicks": 13920, "durTicks": 480, "velocity": 96, "src": 4}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 14400,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 72, "startTicks": 14400, "durTicks": 360, "velocity": 74},
+          {"pitch": 71, "startTicks": 14760, "durTicks": 120, "velocity": 74},
+          {"pitch": 67, "startTicks": 14880, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 15120, "durTicks": 480, "velocity": 74},
+          {"pitch": 67, "startTicks": 15600, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 15840, "durTicks": 240, "velocity": 74},
+          {"pitch": 74, "startTicks": 16080, "durTicks": 240, "velocity": 74},
+          {"pitch": 72, "startTicks": 16320, "durTicks": 360, "velocity": 74},
+          {"pitch": 69, "startTicks": 16680, "durTicks": 120, "velocity": 74},
+          {"pitch": 71, "startTicks": 16800, "durTicks": 720, "velocity": 74},
+          {"pitch": 69, "startTicks": 17520, "durTicks": 240, "velocity": 74},
+          {"pitch": 67, "startTicks": 17760, "durTicks": 240, "velocity": 74},
+          {"pitch": 65, "startTicks": 18000, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "subject",
+        "voice": 1,
+        "startTicks": 14400,
+        "lengthTicks": 3840,
+        "entry": 3,
+        "label": "S",
+        "formula": "S[P]",
+        "notes": [
+          {"pitch": 60, "startTicks": 14400, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 59, "startTicks": 14880, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 59, "startTicks": 15360, "durTicks": 480, "velocity": 96, "src": 2},
+          {"pitch": 57, "startTicks": 15840, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 57, "startTicks": 16320, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 55, "startTicks": 16800, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 60, "startTicks": 17280, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 14400,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 64, "startTicks": 17760, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 18000, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "countersubject",
+        "voice": 2,
+        "startTicks": 14400,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "CS",
+        "formula": "CS",
+        "notes": [
+          {"pitch": 52, "startTicks": 14400, "durTicks": 360, "velocity": 84},
+          {"pitch": 53, "startTicks": 14760, "durTicks": 120, "velocity": 84},
+          {"pitch": 55, "startTicks": 14880, "durTicks": 240, "velocity": 84},
+          {"pitch": 53, "startTicks": 15120, "durTicks": 480, "velocity": 84},
+          {"pitch": 52, "startTicks": 15600, "durTicks": 240, "velocity": 84},
+          {"pitch": 48, "startTicks": 15840, "durTicks": 240, "velocity": 84},
+          {"pitch": 47, "startTicks": 16080, "durTicks": 240, "velocity": 84},
+          {"pitch": 48, "startTicks": 16320, "durTicks": 480, "velocity": 84},
+          {"pitch": 50, "startTicks": 16800, "durTicks": 480, "velocity": 84},
+          {"pitch": 48, "startTicks": 17280, "durTicks": 240, "velocity": 84},
+          {"pitch": 52, "startTicks": 17520, "durTicks": 720, "velocity": 84}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 18240,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 67, "startTicks": 18240, "durTicks": 360, "velocity": 74},
+          {"pitch": 69, "startTicks": 18600, "durTicks": 120, "velocity": 74},
+          {"pitch": 67, "startTicks": 18720, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 18960, "durTicks": 240, "velocity": 74},
+          {"pitch": 72, "startTicks": 19200, "durTicks": 240, "velocity": 74},
+          {"pitch": 70, "startTicks": 19440, "durTicks": 480, "velocity": 74},
+          {"pitch": 69, "startTicks": 19920, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 18240,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 59, "startTicks": 18240, "durTicks": 360, "velocity": 74},
+          {"pitch": 62, "startTicks": 18600, "durTicks": 120, "velocity": 74},
+          {"pitch": 64, "startTicks": 18720, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 18960, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "episode",
+        "voice": 2,
+        "startTicks": 18240,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "E",
+        "formula": "мотив темы с доли 6, сдвиг на 0 ступ.",
+        "notes": [
+          {"pitch": 43, "startTicks": 18240, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 48, "startTicks": 18720, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 2,
+        "startTicks": 18240,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 45, "startTicks": 19200, "durTicks": 240, "velocity": 74},
+          {"pitch": 52, "startTicks": 19440, "durTicks": 240, "velocity": 74},
+          {"pitch": 50, "startTicks": 19680, "durTicks": 480, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "episode",
+        "voice": 1,
+        "startTicks": 19200,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "E",
+        "formula": "мотив темы с доли 6, сдвиг на 2 ступ.",
+        "notes": [
+          {"pitch": 60, "startTicks": 19200, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 65, "startTicks": 19680, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "countersubject",
+        "voice": 0,
+        "startTicks": 20160,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "CS",
+        "formula": "CS",
+        "notes": [
+          {"pitch": 65, "startTicks": 20160, "durTicks": 360, "velocity": 84},
+          {"pitch": 67, "startTicks": 20520, "durTicks": 120, "velocity": 84},
+          {"pitch": 69, "startTicks": 20640, "durTicks": 240, "velocity": 84},
+          {"pitch": 67, "startTicks": 20880, "durTicks": 480, "velocity": 84},
+          {"pitch": 65, "startTicks": 21360, "durTicks": 240, "velocity": 84},
+          {"pitch": 62, "startTicks": 21600, "durTicks": 240, "velocity": 84},
+          {"pitch": 60, "startTicks": 21840, "durTicks": 240, "velocity": 84},
+          {"pitch": 62, "startTicks": 22080, "durTicks": 480, "velocity": 84},
+          {"pitch": 64, "startTicks": 22560, "durTicks": 480, "velocity": 84},
+          {"pitch": 62, "startTicks": 23040, "durTicks": 240, "velocity": 84},
+          {"pitch": 65, "startTicks": 23280, "durTicks": 720, "velocity": 84}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 20160,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 62, "startTicks": 20160, "durTicks": 360, "velocity": 74},
+          {"pitch": 60, "startTicks": 20520, "durTicks": 120, "velocity": 74},
+          {"pitch": 57, "startTicks": 20640, "durTicks": 240, "velocity": 74},
+          {"pitch": 58, "startTicks": 20880, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 21120, "durTicks": 360, "velocity": 74},
+          {"pitch": 53, "startTicks": 21480, "durTicks": 120, "velocity": 74},
+          {"pitch": 55, "startTicks": 21600, "durTicks": 240, "velocity": 74},
+          {"pitch": 59, "startTicks": 21840, "durTicks": 240, "velocity": 74},
+          {"pitch": 55, "startTicks": 22080, "durTicks": 360, "velocity": 74},
+          {"pitch": 57, "startTicks": 22440, "durTicks": 120, "velocity": 74},
+          {"pitch": 61, "startTicks": 22560, "durTicks": 240, "velocity": 74},
+          {"pitch": 57, "startTicks": 22800, "durTicks": 240, "velocity": 74},
+          {"pitch": 53, "startTicks": 23040, "durTicks": 720, "velocity": 74},
+          {"pitch": 57, "startTicks": 23760, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "subject",
+        "voice": 2,
+        "startTicks": 20160,
+        "lengthTicks": 3840,
+        "entry": 4,
+        "label": "S",
+        "formula": "S[S]",
+        "notes": [
+          {"pitch": 50, "startTicks": 20160, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 49, "startTicks": 20640, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 48, "startTicks": 21120, "durTicks": 480, "velocity": 96, "src": 2},
+          {"pitch": 47, "startTicks": 21600, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 46, "startTicks": 22080, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 45, "startTicks": 22560, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 50, "startTicks": 23040, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 2,
+        "startTicks": 20160,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 53, "startTicks": 23520, "durTicks": 240, "velocity": 74},
+          {"pitch": 50, "startTicks": 23760, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 24000,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 69, "startTicks": 24000, "durTicks": 240, "velocity": 74},
+          {"pitch": 73, "startTicks": 24240, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 24480, "durTicks": 240, "velocity": 74},
+          {"pitch": 64, "startTicks": 24720, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "episode",
+        "voice": 1,
+        "startTicks": 24000,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "E",
+        "formula": "мотив темы с доли 2, сдвиг на 0 ступ.",
+        "notes": [
+          {"pitch": 61, "startTicks": 24000, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 60, "startTicks": 24480, "durTicks": 480, "velocity": 96, "src": 2}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 24000,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 62, "startTicks": 24960, "durTicks": 480, "velocity": 74},
+          {"pitch": 59, "startTicks": 25440, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 25680, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 2,
+        "startTicks": 24000,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 45, "startTicks": 24000, "durTicks": 360, "velocity": 74},
+          {"pitch": 46, "startTicks": 24360, "durTicks": 120, "velocity": 74},
+          {"pitch": 48, "startTicks": 24480, "durTicks": 240, "velocity": 74},
+          {"pitch": 52, "startTicks": 24720, "durTicks": 480, "velocity": 74},
+          {"pitch": 50, "startTicks": 25200, "durTicks": 240, "velocity": 74},
+          {"pitch": 52, "startTicks": 25440, "durTicks": 240, "velocity": 74},
+          {"pitch": 50, "startTicks": 25680, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "episode",
+        "voice": 0,
+        "startTicks": 24960,
+        "lengthTicks": 960,
+        "entry": -1,
+        "label": "E",
+        "formula": "мотив темы с доли 2, сдвиг на -2 ступ.",
+        "notes": [
+          {"pitch": 65, "startTicks": 24960, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 64, "startTicks": 25440, "durTicks": 480, "velocity": 96, "src": 2}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 25920,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 76, "startTicks": 25920, "durTicks": 240, "velocity": 74},
+          {"pitch": 72, "startTicks": 26160, "durTicks": 240, "velocity": 74},
+          {"pitch": 71, "startTicks": 26400, "durTicks": 240, "velocity": 74},
+          {"pitch": 72, "startTicks": 26640, "durTicks": 240, "velocity": 74},
+          {"pitch": 74, "startTicks": 26880, "durTicks": 360, "velocity": 74},
+          {"pitch": 72, "startTicks": 27240, "durTicks": 120, "velocity": 74},
+          {"pitch": 74, "startTicks": 27360, "durTicks": 240, "velocity": 74},
+          {"pitch": 72, "startTicks": 27600, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 27840, "durTicks": 360, "velocity": 74},
+          {"pitch": 67, "startTicks": 28200, "durTicks": 120, "velocity": 74},
+          {"pitch": 68, "startTicks": 28320, "durTicks": 240, "velocity": 74},
+          {"pitch": 71, "startTicks": 28560, "durTicks": 720, "velocity": 74},
+          {"pitch": 69, "startTicks": 29280, "durTicks": 240, "velocity": 74},
+          {"pitch": 67, "startTicks": 29520, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "subject",
+        "voice": 1,
+        "startTicks": 25920,
+        "lengthTicks": 3840,
+        "entry": 5,
+        "label": "S",
+        "formula": "S",
+        "notes": [
+          {"pitch": 69, "startTicks": 25920, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 68, "startTicks": 26400, "durTicks": 480, "velocity": 96, "src": 1},
+          {"pitch": 67, "startTicks": 26880, "durTicks": 480, "velocity": 96, "src": 2},
+          {"pitch": 66, "startTicks": 27360, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 65, "startTicks": 27840, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 64, "startTicks": 28320, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 69, "startTicks": 28800, "durTicks": 480, "velocity": 96, "src": 6}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 25920,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 64, "startTicks": 29280, "durTicks": 240, "velocity": 74},
+          {"pitch": 65, "startTicks": 29520, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "countersubject",
+        "voice": 2,
+        "startTicks": 25920,
+        "lengthTicks": 3840,
+        "entry": -1,
+        "label": "CS",
+        "formula": "CS",
+        "notes": [
+          {"pitch": 48, "startTicks": 25920, "durTicks": 360, "velocity": 84},
+          {"pitch": 50, "startTicks": 26280, "durTicks": 120, "velocity": 84},
+          {"pitch": 52, "startTicks": 26400, "durTicks": 240, "velocity": 84},
+          {"pitch": 50, "startTicks": 26640, "durTicks": 480, "velocity": 84},
+          {"pitch": 48, "startTicks": 27120, "durTicks": 240, "velocity": 84},
+          {"pitch": 45, "startTicks": 27360, "durTicks": 240, "velocity": 84},
+          {"pitch": 43, "startTicks": 27600, "durTicks": 240, "velocity": 84},
+          {"pitch": 45, "startTicks": 27840, "durTicks": 480, "velocity": 84},
+          {"pitch": 47, "startTicks": 28320, "durTicks": 480, "velocity": 84},
+          {"pitch": 45, "startTicks": 28800, "durTicks": 240, "velocity": 84},
+          {"pitch": 48, "startTicks": 29040, "durTicks": 720, "velocity": 84}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 0,
+        "startTicks": 29760,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 68, "startTicks": 29760, "durTicks": 360, "velocity": 74},
+          {"pitch": 66, "startTicks": 30120, "durTicks": 360, "velocity": 74},
+          {"pitch": 64, "startTicks": 30480, "durTicks": 480, "velocity": 74},
+          {"pitch": 62, "startTicks": 30960, "durTicks": 240, "velocity": 74},
+          {"pitch": 65, "startTicks": 31200, "durTicks": 240, "velocity": 74},
+          {"pitch": 69, "startTicks": 31440, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 1,
+        "startTicks": 29760,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 64, "startTicks": 29760, "durTicks": 240, "velocity": 74},
+          {"pitch": 62, "startTicks": 30000, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 30240, "durTicks": 240, "velocity": 74},
+          {"pitch": 62, "startTicks": 30480, "durTicks": 240, "velocity": 74},
+          {"pitch": 57, "startTicks": 30720, "durTicks": 360, "velocity": 74},
+          {"pitch": 59, "startTicks": 31080, "durTicks": 120, "velocity": 74},
+          {"pitch": 62, "startTicks": 31200, "durTicks": 240, "velocity": 74},
+          {"pitch": 60, "startTicks": 31440, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "free",
+        "voice": 2,
+        "startTicks": 29760,
+        "lengthTicks": 1920,
+        "entry": -1,
+        "label": "",
+        "formula": "свободный контрапункт",
+        "notes": [
+          {"pitch": 52, "startTicks": 29760, "durTicks": 360, "velocity": 74},
+          {"pitch": 53, "startTicks": 30120, "durTicks": 120, "velocity": 74},
+          {"pitch": 57, "startTicks": 30240, "durTicks": 240, "velocity": 74},
+          {"pitch": 55, "startTicks": 30480, "durTicks": 240, "velocity": 74},
+          {"pitch": 53, "startTicks": 30720, "durTicks": 360, "velocity": 74},
+          {"pitch": 52, "startTicks": 31080, "durTicks": 120, "velocity": 74},
+          {"pitch": 50, "startTicks": 31200, "durTicks": 240, "velocity": 74},
+          {"pitch": 45, "startTicks": 31440, "durTicks": 240, "velocity": 74}
+        ]
+      },
+      {
+        "kind": "cadence",
+        "voice": 0,
+        "startTicks": 31680,
+        "lengthTicks": 2880,
+        "entry": -1,
+        "label": "Cad",
+        "formula": "V–I",
+        "notes": [
+          {"pitch": 68, "startTicks": 31680, "durTicks": 960, "velocity": 88},
+          {"pitch": 69, "startTicks": 32640, "durTicks": 1920, "velocity": 88}
+        ]
+      },
+      {
+        "kind": "cadence",
+        "voice": 1,
+        "startTicks": 31680,
+        "lengthTicks": 2880,
+        "entry": -1,
+        "label": "Cad",
+        "formula": "V–I",
+        "notes": [
+          {"pitch": 59, "startTicks": 31680, "durTicks": 960, "velocity": 88},
+          {"pitch": 60, "startTicks": 32640, "durTicks": 1920, "velocity": 88}
+        ]
+      },
+      {
+        "kind": "cadence",
+        "voice": 2,
+        "startTicks": 31680,
+        "lengthTicks": 2880,
+        "entry": -1,
+        "label": "Cad",
+        "formula": "V–I",
+        "notes": [
+          {"pitch": 40, "startTicks": 31680, "durTicks": 960, "velocity": 88},
+          {"pitch": 45, "startTicks": 32640, "durTicks": 1920, "velocity": 88}
+        ]
+      }
+    ],
+    "violations": [],
+    "warnings": []
+  }
+}

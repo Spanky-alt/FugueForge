@@ -1,0 +1,104 @@
+{
+  "format": "fugueforge",
+  "version": 2,
+  "project": {
+    "ppq": 480,
+    "subjectLengthTicks": 3840,
+    "gridTicks": 120,
+    "subject": [
+      {"pitch": 72, "startTicks": 0, "durTicks": 480, "velocity": 96},
+      {"pitch": 74, "startTicks": 480, "durTicks": 240, "velocity": 96},
+      {"pitch": 76, "startTicks": 720, "durTicks": 240, "velocity": 96},
+      {"pitch": 77, "startTicks": 960, "durTicks": 480, "velocity": 96},
+      {"pitch": 76, "startTicks": 1440, "durTicks": 480, "velocity": 96},
+      {"pitch": 72, "startTicks": 1920, "durTicks": 480, "velocity": 96},
+      {"pitch": 69, "startTicks": 2400, "durTicks": 480, "velocity": 96},
+      {"pitch": 67, "startTicks": 2880, "durTicks": 240, "velocity": 96},
+      {"pitch": 69, "startTicks": 3120, "durTicks": 240, "velocity": 96},
+      {"pitch": 72, "startTicks": 3360, "durTicks": 480, "velocity": 96}
+    ],
+    "countersubject": [],
+    "settings": {
+      "voices": 2,
+      "key": {"tonic": 0, "mode": "major"},
+      "answer": "tonal",
+      "plan": "P S",
+      "episodeBars": 1,
+      "stretto": false,
+      "strettoOffset": 960,
+      "strettoTranspose": 99,
+      "pedal": false,
+      "strict": true,
+      "density": 50,
+      "seed": 1,
+      "beamWidth": 48,
+      "rules": {"strongDissonance": true, "weakDissonance": true, "parallels": true, "hiddenPerfect": true, "leadingTone": true, "melodic": true, "range": true, "crossing": true, "cadence": true, "maxLeap": 12, "allowTritoneLeap": false},
+      "ranges": [],
+      "voiceTransforms": [],
+      "entryTransforms": [],
+      "crabMode": true,
+      "crabOffset": 0,
+      "crabInterval": 99
+    },
+    "lockedNotes": [],
+    "ui": {}
+  },
+  "result": {
+    "voices": 2,
+    "lengthTicks": 3840,
+    "seed": 1,
+    "cost": 2,
+    "crab": true,
+    "crabAxis": 1920,
+    "keys": [
+      {"tonic": 0, "mode": "major", "startTicks": 0}
+    ],
+    "ranges": [],
+    "modules": [
+      {
+        "kind": "crab",
+        "voice": 0,
+        "startTicks": 0,
+        "lengthTicks": 3840,
+        "entry": 0,
+        "label": "S →",
+        "formula": "S",
+        "notes": [
+          {"pitch": 72, "startTicks": 0, "durTicks": 480, "velocity": 96, "src": 0},
+          {"pitch": 74, "startTicks": 480, "durTicks": 240, "velocity": 96, "src": 1},
+          {"pitch": 76, "startTicks": 720, "durTicks": 240, "velocity": 96, "src": 2},
+          {"pitch": 77, "startTicks": 960, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 76, "startTicks": 1440, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 72, "startTicks": 1920, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 69, "startTicks": 2400, "durTicks": 480, "velocity": 96, "src": 6},
+          {"pitch": 67, "startTicks": 2880, "durTicks": 240, "velocity": 96, "src": 7},
+          {"pitch": 69, "startTicks": 3120, "durTicks": 240, "velocity": 96, "src": 8},
+          {"pitch": 72, "startTicks": 3360, "durTicks": 480, "velocity": 96, "src": 9}
+        ]
+      },
+      {
+        "kind": "crab",
+        "voice": 1,
+        "startTicks": 0,
+        "lengthTicks": 3840,
+        "entry": 1,
+        "label": "T₋₁₂R ←",
+        "formula": "T₋₁₂∘R(S)",
+        "notes": [
+          {"pitch": 60, "startTicks": 0, "durTicks": 480, "velocity": 96, "src": 9},
+          {"pitch": 57, "startTicks": 480, "durTicks": 240, "velocity": 96, "src": 8},
+          {"pitch": 55, "startTicks": 720, "durTicks": 240, "velocity": 96, "src": 7},
+          {"pitch": 57, "startTicks": 960, "durTicks": 480, "velocity": 96, "src": 6},
+          {"pitch": 60, "startTicks": 1440, "durTicks": 480, "velocity": 96, "src": 5},
+          {"pitch": 64, "startTicks": 1920, "durTicks": 480, "velocity": 96, "src": 4},
+          {"pitch": 65, "startTicks": 2400, "durTicks": 480, "velocity": 96, "src": 3},
+          {"pitch": 64, "startTicks": 2880, "durTicks": 240, "velocity": 96, "src": 2},
+          {"pitch": 62, "startTicks": 3120, "durTicks": 240, "velocity": 96, "src": 1},
+          {"pitch": 60, "startTicks": 3360, "durTicks": 480, "velocity": 96, "src": 0}
+        ]
+      }
+    ],
+    "violations": [],
+    "warnings": []
+  }
+}
