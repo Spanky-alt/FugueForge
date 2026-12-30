@@ -1,0 +1,78 @@
+name: build
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: win64, arch: x64 }
+          - { name: win32, arch: Win32 }
+    name: ${{ matrix.name }}
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build -G "Visual Studio 17 2022" -A ${{ matrix.arch }}
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release -j 3 --output-on-failure
+      - name: pluginval
+        if: matrix.name == 'win64'          # there is no 32-bit pluginval
+        run: |
+          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+          7z x -opv pluginval.zip > /dev/null
+          pv/pluginval.exe --strictness-level 10 --validate-in-process --validate "$(cygpath -w "$PWD/build/plugin/FugueForge_artefacts/Release/VST3/FugueForge.vst3")"
+      - name: The standalone program starts
+        shell: pwsh
+        run: |
+          $p = Start-Process build\plugin\FugueForge_artefacts\Release\Standalone\FugueForge.exe -PassThru
+          Start-Sleep 8
+          if ($p.HasExited) { throw "exited with code $($p.ExitCode)" }
+          Stop-Process $p
+      - run: python packaging/package.py ${{ matrix.name }} build build/_deps/juce-src out
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ matrix.name }}", path: "out/*.zip", if-no-files-found: error }
+
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+      - run: cmake --build build
+      - run: ctest --test-dir build -j 3 --output-on-failure
+      - name: The core on Intel
+        run: arch -x86_64 build/fugue_tests
+      - run: python3 packaging/package.py macos build build/_deps/juce-src out
+      - name: pluginval and auval on the packaged files
+        run: |
+          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
+          unzip -q pluginval.zip
+          mkdir check && ditto -x -k out/*.zip check
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R check/*/FugueForge.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --validate-in-process --validate "$(ls -d "$PWD"/check/*/FugueForge.vst3)"
+          auval -v aumu Fug1 Fgfr
+      - name: The standalone program starts
+        run: |
+          check/*/FugueForge.app/Contents/MacOS/FugueForge & pid=$!
+          sleep 8
+          kill $pid
+      - name: Screenshots
+        run: "$(find build/plugin/fugue_plugin_check_artefacts -name fugue_plugin_check -type f) shots shots en"
+      - uses: actions/upload-artifact@v7
+        with: { name: macos, path: "out/*.zip", if-no-files-found: error }
+      - uses: actions/upload-artifact@v7
+        with: { name: macos-shots, path: shots }

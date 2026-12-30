@@ -79,5 +79,9 @@ if (-not $CoreOnly) {
         }
     }
     try { Copy-Item $vst "$root\dist\VST3" -Recurse -Force } catch { throw "Не удалось обновить dist\VST3: закройте Ableton. $_" }
-    Write-Host "Готово: $root\dist\VST3\FugueForge.vst3"
+    try {
+        New-Item -ItemType Directory -Force "$root\dist\Standalone" | Out-Null
+        Copy-Item (Join-Path $build "plugin\FugueForge_artefacts\$Config\Standalone\FugueForge.exe") "$root\dist\Standalone" -Force
+    } catch { throw "Не удалось обновить dist\Standalone: закройте программу FugueForge. $_" }
+    Write-Host "Готово: $root\dist\VST3\FugueForge.vst3 и $root\dist\Standalone\FugueForge.exe"
 }

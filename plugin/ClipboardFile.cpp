@@ -38,6 +38,9 @@ juce::String textInClipboard() {
     return s;
 }
 #else
+#include <juce_gui_basics/juce_gui_basics.h>
+juce::String textInClipboard() { return juce::SystemClipboard::getTextFromClipboard(); }
+ #if ! JUCE_MAC        // see ClipboardFile_mac.mm
 juce::File midiFileInClipboard() { return {}; }
-juce::String textInClipboard() { return {}; }
+ #endif
 #endif

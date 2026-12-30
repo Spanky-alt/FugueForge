@@ -1,9 +1,11 @@
 // Checks of the processor and the editor without a host. Usage: fugue_plugin_check audio|stop|state|undo|editor|language|shots <folder> [en]
 #include "Editor.h"
-#include "isolated_clipboard.h"
 #include "Melody.h"
 #include <cstdio>
 #include <thread>
+#if JUCE_WINDOWS
+ #include "isolated_clipboard.h"
+#endif
 using namespace juce;
 
 static int failures = 0;
@@ -383,6 +385,7 @@ static void melody(FugueProcessor& p, FugueEditor& e, String& board, File& board
     e.roll.editCounter = false;
     dir.deleteRecursively();
 }
+#if JUCE_WINDOWS
 // The real Windows clipboard, but one that belongs to this process only.
 static void clipboard() {
     FugueProcessor p;
@@ -411,6 +414,7 @@ static void clipboard() {
     for (char c : {'A', 'C', 'V', 'X', 'Z', 'Y'}) { const int k = letterKeyInRussianLayout(c); std::printf("  Russian layout, key %c: code %d\n", c, k); EXPECT(k == 0 || k == c); }
     dir.deleteRecursively();
 }
+#endif
 static void editor() {
     FugueProcessor p;
     std::unique_ptr<FugueEditor> e(dynamic_cast<FugueEditor*>(p.createEditor()));
@@ -553,7 +557,9 @@ static void shots(const File& dir, bool english) {
 }
 
 int main(int argc, char** argv) {
+   #if JUCE_WINDOWS
     if (argc > 1 && std::strcmp(argv[1], "clipboard") == 0 && !isolateClipboard()) { std::puts("clipboard: FAILED, no window station of its own"); return 1; }
+   #endif
     ScopedJuceInitialiser_GUI init;
     const String what = argc > 1 ? argv[1] : "";
     const TemporaryFile choice(".txt");         // never the user's own setting
@@ -563,7 +569,9 @@ int main(int argc, char** argv) {
     else if (what == "state") state();
     else if (what == "stop") stopping();
     else if (what == "record") recording();
+   #if JUCE_WINDOWS
     else if (what == "clipboard") clipboard();
+   #endif
     else if (what == "undo") undo();
     else if (what == "editor") editor();
     else if (what == "language") languages();

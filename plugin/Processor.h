@@ -10,7 +10,13 @@
 inline juce::String ru(const char* s) { return juce::String::fromUTF8(s); }
 inline juce::String ru(const std::string& s) { return juce::String::fromUTF8(s.c_str(), (int) s.size()); }
 // Text for the screen in the chosen language. Everything stored (status, notices, results) stays in Russian, see Lang.h.
-inline juce::String tr(const std::string& s) { return ru(fugue::localize(s)); }
+inline juce::String tr(const std::string& s) {
+   #if JUCE_MAC
+    return ru(fugue::localize(s)).replace("Ctrl", "Cmd");
+   #else
+    return ru(fugue::localize(s));
+   #endif
+}
 inline juce::String tr(const char* s) { return tr(std::string(s)); }
 inline juce::String tr(const juce::String& s) { return tr(s.toStdString()); }
 

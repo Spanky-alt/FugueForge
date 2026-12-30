@@ -1,8 +1,39 @@
 #include "Json.h"
 #include <charconv>
+#include <locale>
+#include <sstream>
 #include <cmath>
 
 namespace fugue {
+
+// Shortest text that reads back as the same number, whatever the locale of the host.
+#if defined(__APPLE__)      // the standard library there has this for doubles only since macOS 13.3
+static bool doubleFrom(const char* b, const char* end, double& d) {
+    std::istringstream in(std::string(b, end));
+    in.imbue(std::locale::classic());
+    return (in >> d) && in.peek() == std::istringstream::traits_type::eof();
+}
+static std::string doubleText(double v) {
+    for (int digits = 1;; ++digits) {
+        std::ostringstream out;
+        out.imbue(std::locale::classic());
+        out.precision(digits);
+        out << v;
+        double back = 0;
+        const auto s = out.str();
+        if (digits == 17 || (doubleFrom(s.data(), s.data() + s.size(), back) && back == v)) return s;
+    }
+}
+#else
+static bool doubleFrom(const char* b, const char* end, double& d) {
+    auto r = std::from_chars(b, end, d);
+    return r.ec == std::errc() && r.ptr == end;
+}
+static std::string doubleText(double v) {
+    char buf[40];
+    return {buf, std::to_chars(buf, buf + sizeof buf, v).ptr};
+}
+#endif
 
 void Json::set(const std::string& key, Json v) {
     for (auto& kv : obj_)
@@ -73,9 +104,7 @@ void Json::write(std::string& out, int indent, bool pretty) const {
         case Type::Int: out += std::to_string(int_); break;
         case Type::Double: {
             if (!std::isfinite(dbl_)) { out += "null"; break; }
-            char buf[40];
-            auto r = std::to_chars(buf, buf + sizeof buf, dbl_);
-            std::string s(buf, r.ptr);
+            std::string s = doubleText(dbl_);
             if (s.find_first_of(".e") == std::string::npos) s += ".0";
             out += s;
             break;
@@ -209,8 +238,7 @@ struct Parser {
         auto ri = std::from_chars(b, end, i);
         if (ri.ec == std::errc() && ri.ptr == end) { p = e; return Json(i); }
         double d;
-        auto rd = std::from_chars(b, end, d);
-        if (rd.ec != std::errc() || rd.ptr != end) fail("неверное число");
+        if (!doubleFrom(b, end, d)) fail("неверное число");
         p = e;
         return Json(d);
     }

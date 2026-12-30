@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
-project(FugueForge VERSION 1.0.0 LANGUAGES C CXX)
+project(FugueForge VERSION 1.1.0 LANGUAGES C CXX)
+if(APPLE)
+  enable_language(OBJC OBJCXX)
+  set(CMAKE_OBJCXX_STANDARD 20)
+endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

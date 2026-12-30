@@ -1,25 +1,28 @@
 # FugueForge
 
-VST3-инструмент для Ableton Live (Windows, 64 бита). Вы рисуете тему, плагин сочиняет по ней фугу на 2–5 голосов, играет её встроенным синтезатором и отдаёт в MIDI. Работает без интернета.
+[English manual](README.en.md)
 
-**English:** FugueForge is a VST3 instrument for Ableton Live (Windows, 64-bit). Draw a subject and it composes a 2–5 voice fugue, plays it with a built-in synthesizer and exports it as MIDI. The interface is in English and Russian (RU / ENG, top right); this manual is in Russian. To build, run `.\build.ps1` with Visual Studio 2022 Build Tools (C++) installed. Licence: AGPLv3.
+Сочинитель фуг для Windows и macOS: плагин VST3 и Audio Unit для Ableton Live и других программ, а также отдельная программа (standalone). Вы рисуете тему, FugueForge сочиняет по ней фугу на 2–5 голосов, играет её встроенным синтезатором и отдаёт в MIDI. Работает без интернета.
 
 ![Главное окно](docs/img/main.png)
 
-![English interface](docs/img/main-en.png)
-
 ## Установка
 
-Сначала [соберите плагин](#сборка-из-исходников): в репозитории только исходный код. Готовый плагин появится в `dist\VST3\FugueForge.vst3`.
+Скачайте архив на странице [Releases](https://github.com/Spanky-alt/FugueForge/releases):
 
-**Без прав администратора**
-1. Live → Options → Preferences (Settings) → Plug-Ins.
-2. Включите «Use VST3 Plug-In Custom Folder» и укажите папку `dist\VST3`.
-3. Нажмите «Rescan».
+| Архив | Для кого | Что внутри |
+|---|---|---|
+| `win64` | Windows 10 и 11, 64 бита. Подходит почти всем | VST3, отдельная программа |
+| `win32` | 32-битная Windows 10 или 32-битная музыкальная программа | VST3, отдельная программа |
+| `macos` | macOS 10.15 и новее, Apple Silicon и Intel | VST3, Audio Unit, отдельная программа |
 
-**В системную папку.** Закройте Live, откройте PowerShell от имени администратора и выполните `.\build.ps1 -Install`. Плагин окажется в `C:\Program Files\Common Files\VST3`.
+- **Отдельная программа** работает сама, без Live: запустите `FugueForge.exe` или `FugueForge.app`. Звуковая карта и MIDI-клавиатура выбираются в меню Options.
+- **VST3 в Windows:** скопируйте папку `FugueForge.vst3` целиком в `C:\Program Files\Common Files\VST3`. Без прав администратора: укажите любую папку в Live → Settings → Plug-Ins → «VST3 Plug-In Custom Folder». Затем нажмите «Rescan».
+- **macOS:** `FugueForge.vst3` скопируйте в `/Library/Audio/Plug-Ins/VST3`, `FugueForge.component` — в `/Library/Audio/Plug-Ins/Components`. Файлы не заверены Apple, поэтому нужно снять блокировку командами из `README.txt` в архиве.
 
-Затем найдите FugueForge в браузере Live (Plug-Ins → VST3) и перетащите на MIDI-дорожку.
+В Live найдите FugueForge в браузере (Plug-Ins) и перетащите на MIDI-дорожку. В macOS вместо Ctrl нажимайте Cmd.
+
+Версии VST2 нет: Steinberg больше не выдаёт на неё лицензию. 32-битной версии для macOS тоже нет: Apple прекратила её поддержку.
 
 ## Быстрый старт
 
@@ -100,10 +103,10 @@ VST3-инструмент для Ableton Live (Windows, 64 бита). Вы ри�
 
 ## Сборка из исходников
 
-Нужны CMake 3.22+, Ninja и компилятор MSVC 2022. Подходит бесплатный набор [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с компонентом «Разработка классических приложений на C++»: CMake и Ninja входят в него. Нужен интернет: JUCE 8.0.15 и Catch2 3.8.1 скачиваются автоматически.
+**Windows.** Нужны CMake 3.22+, Ninja и компилятор MSVC 2022. Подходит бесплатный набор [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с компонентом «Разработка классических приложений на C++»: CMake и Ninja входят в него. Нужен интернет: JUCE 8.0.15 и Catch2 3.8.1 скачиваются автоматически.
 
 ```powershell
-.\build.ps1              # Release VST3 → dist\VST3
+.\build.ps1              # VST3 и отдельная программа → dist
 .\build.ps1 -Test        # сборка, тесты и pluginval (если он есть в .toolchain\pluginval)
 .\build.ps1 -CoreOnly    # только ядро, fugue_cli и его тесты
 .\build.ps1 -InstallUser # копия в %LOCALAPPDATA%\Programs\Common\VST3
@@ -111,13 +114,22 @@ VST3-инструмент для Ableton Live (Windows, 64 бита). Вы ри�
 
 Если в папке есть `.toolchain` (переносной компилятор, CMake, Ninja, JUCE), скрипт берёт всё оттуда. Её можно удалить, если сборка больше не нужна.
 
+**macOS.** Нужны Xcode, CMake и Ninja:
+
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+cmake --build build && ctest --test-dir build
+```
+
+Архивы для всех систем собирает и проверяет [GitHub Actions](.github/workflows/build.yml), упаковывает их `packaging/package.py`.
+
 После изменений в коде проверьте плагин в самом Live по [чек-листу](docs/ABLETON_CHECKLIST.md).
 
 `fugue_cli` работает без Live: `fugue_cli gen тема.fugue.json --voices 4 --seed 7 --midi out.mid`, `fugue_cli check файл`, `fugue_cli bench`.
 
 ## Если что-то не так
 
-- **Плагина нет в Live:** проверьте папку и нажмите «Rescan»; нужна 64-битная версия Live.
+- **Плагина нет в Live:** проверьте папку и нажмите «Rescan»; разрядность плагина и программы должна совпадать, для современных версий Live нужен `win64`.
 - **`-Install` не копирует:** закройте Live, запустите PowerShell от имени администратора.
 - **Скрипт запрещён политикой:** `powershell -ExecutionPolicy Bypass -File .\build.ps1`.
 - **Нет звука:** проверьте громкость справа вверху, M/S голосов и «с такта N».
@@ -129,11 +141,12 @@ VST3-инструмент для Ableton Live (Windows, 64 бита). Вы ри�
 - Размер всегда 4/4, PPQ 480. Сильные доли — первая и третья.
 - Собственные ходы нарисованной темы не считаются нарушениями: за тему отвечает автор.
 - Если тема не помещается в стандартный диапазон голоса, он расширяется не больше чем на 5 полутонов, о чём сообщается. Заданные вручную диапазоны не меняются.
-- При первом запуске язык берётся из Windows: русский, если система русская, иначе английский. Имена параметров в самом Live меняются после перезагрузки плагина.
+- При первом запуске язык берётся из системы: русский, если система русская, иначе английский. Имена параметров в самом Live меняются после перезагрузки плагина.
 - Любые правки, кроме громкостей и кнопок транспорта, отменяются через Ctrl+Z.
 
 ## Известные ограничения
 
+- В Ableton Live проверена 64-битная версия для Windows. Остальные сборки прошли только автоматические тесты.
 - Противосложение ставится лишь к непреобразованным проведениям, и только там, где проходит проверку.
 - Стретто — из двух голосов и всегда с исходной темой, без R и I.
 - Крабий канон — только двухголосный.
@@ -147,4 +160,4 @@ FugueForge распространяется по [GNU AGPL версии 3](LICEN
 - [JUCE 8](https://github.com/juce-framework/JUCE) — AGPLv3; входящий в него VST3 SDK компании Steinberg — MIT;
 - [Catch2](https://github.com/catchorg/Catch2) — Boost Software License 1.0, только для тестов.
 
-VST — товарный знак Steinberg Media Technologies GmbH, Ableton и Live — товарные знаки Ableton AG. Проект с этими компаниями не связан.
+VST — товарный знак Steinberg Media Technologies GmbH, Ableton и Live — товарные знаки Ableton AG. Audio Unit, macOS и Logic — товарные знаки Apple Inc. Проект с этими компаниями не связан.
